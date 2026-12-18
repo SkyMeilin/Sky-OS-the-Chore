@@ -1,0 +1,48 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "benchmark.py — alle Faelle",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/Wasserkocher-Benchmark/Wasserkocher-Benchmark/benchmark.py",
+      "cwd": "${workspaceFolder}/Wasserkocher-Benchmark/Wasserkocher-Benchmark",
+      "console": "integratedTerminal",
+      "args": ["--model", "qwen3:4b"],
+      "justMyCode": true
+    },
+    {
+      "name": "benchmark.py — nur ein Fall (schnell)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/Wasserkocher-Benchmark/Wasserkocher-Benchmark/benchmark.py",
+      "cwd": "${workspaceFolder}/Wasserkocher-Benchmark/Wasserkocher-Benchmark",
+      "console": "integratedTerminal",
+      "args": ["--model", "qwen3:4b", "--fall", "PF-03"],
+      "justMyCode": true
+    },
+    {
+      "name": "src/main.py — lokales Modell",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/main.py",
+      "cwd": "${workspaceFolder}/src",
+      "console": "integratedTerminal",
+      "args": ["Deine Frage oder Programmieraufgabe hier"],
+      "env": {
+        "SKYOS_MODEL": "qwen3:4b",
+        "SKYOS_MODEL_URL": "http://127.0.0.1:11434"
+      },
+      "justMyCode": true
+    },
+    {
+      "name": "Aktuelle Datei",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${fileDirname}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

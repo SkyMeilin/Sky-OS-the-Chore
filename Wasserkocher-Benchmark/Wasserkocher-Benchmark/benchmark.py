@@ -133,7 +133,10 @@ def request_case(endpoint: str, model: str, case: dict[str, Any], timeout: float
 
 def is_valid_question(question: Any) -> bool:
     """Check if the question is a non-empty string ending with a question mark."""
-    return isinstance(question, str) and question.rstrip().endswith("?")
+    if not isinstance(question, str):
+        return False
+    text = question.strip()
+    return bool(text) and text.endswith("?")
 
 def score(case: dict[str, Any], answer: dict[str, Any]) -> dict[str, bool]:
     allowed = {item["id"] for item in case["belege"]}

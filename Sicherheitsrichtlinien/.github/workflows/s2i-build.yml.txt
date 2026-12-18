@@ -1,0 +1,109 @@
+name: S2I Build & Deploy
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  IMAGE_NAME: sky-os-the-chore
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  s2i-build:
+    name: Build & Deploy (Sky-OS-the-Chore)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: "pip"
+
+      - name: Validate JSON configs (policy & registry)
+        run: |
+          python - << 'EOF'
+          import glob, json
+          files = glob.glob("**/*.json", recursive=True)
+          for f in files:
+              if "node_modules" in f or ".venv" in f:
+                  continue
+              with open(f, "r", encoding="utf-8") as fp:
+                  json.load(fp)
+          print(f"Validated {len(files)} JSON files successfully.")
+          EOF
+
+      - name: Cache S2I & pip artifacts
+        uses: actions/cache@v5.1.0
+        with:
+          path: |
+            /tmp/s2i-cache
+            ~/.cache/pip
+          key: ${{ runner.os }}-s2i-${{ hashFiles('**/requirements*.txt', '.s2i/**') }}
+          restore-keys: |
+            ${{ runner.os }}-s2i-
+            ${{ runner.os }}-
+
+      - name: Install S2I CLI
+        run: |
+          set -e
+          S2I_VERSION="v1.3.7"
+          curl -fsSL "https://github.com/openshift/source-to-image/releases/download/${S2I_VERSION}/source-to-image-${S2I_VERSION}-linux-amd64.tar.gz" -o /tmp/s2i.tar.gz
+          tar -xzf /tmp/s2i.tar.gz -C /tmp
+          sudo mv /tmp/s2i /usr/local/bin/s2i
+          s2i version
+
+      - name: Log in to GitHub Container Registry (GHCR)
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run S2I Build
+        run: |
+          set -e
+          mkdir -p /tmp/s2i-cache
+          OWNER_LOWER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          BUILDER_IMAGE="${{ vars.S2I_BUILDER_IMAGE || 'quay.io/sclorg/python-311-c9s:latest' }}"
+          TARGET_IMAGE="ghcr.io/${OWNER_LOWER}/${{ env.IMAGE_NAME }}:${{ github.sha }}"
+
+          s2i build . "$BUILDER_IMAGE" "$TARGET_IMAGE" \
+            --incremental \
+            --save-temp-dir \
+            --loglevel=2
+
+          docker tag "$TARGET_IMAGE" "ghcr.io/${OWNER_LOWER}/${{ env.IMAGE_NAME }}:latest"
+
+      - name: Push Image to GHCR
+        if: github.event_name != 'pull_request'
+        run: |
+          set -e
+          OWNER_LOWER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          docker push "ghcr.io/${OWNER_LOWER}/${{ env.IMAGE_NAME }}:${{ github.sha }}"
+          docker push "ghcr.io/${OWNER_LOWER}/${{ env.IMAGE_NAME }}:latest"
+
+      - name: Sync Hugging Face Space (optional)
+        if: github.event_name != 'pull_request' && vars.HF_SPACE_REPO != ''
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_REPO: ${{ vars.HF_SPACE_REPO }}
+        run: |
+          if [ -n "$HF_TOKEN" ] && [ -n "$HF_SPACE_REPO" ]; then
+            curl -fsSL -X POST "https://huggingface.co/api/spaces/${HF_SPACE_REPO}/updates" \
+              -H "Authorization: Bearer ${HF_TOKEN}" \
+              -H "Content-Type: application/json" \
+              -d '{"message": "S2I Build & Deploy from Sky-OS-the-Chore"}'
+          fi

@@ -1,0 +1,30 @@
+# SkyOS — Ordner-gitignore (Vorlage: Root .gitignore)
+
+# --- Secrets & Umgebung ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# --- Node ---
+node_modules/
+
+# --- Gradle / Kotlin / Android ---
+.gradle/
+build/
+local.properties
+captures/
+
+# --- IDE ---
+.idea/
+*.iml
+
+# --- Betrieb ---
+*.log
+*.tmp

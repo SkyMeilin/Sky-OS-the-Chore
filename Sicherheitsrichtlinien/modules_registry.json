@@ -1,0 +1,35 @@
+{
+  "registry_version": "1",
+  "modules": [
+    {
+      "id": "composeApp",
+      "kind": "kotlin-multiplatform",
+      "path": "composeApp",
+      "status": "active"
+    },
+    {
+      "id": "tools-node",
+      "kind": "node",
+      "path": "tools/node",
+      "status": "active"
+    },
+    {
+      "id": "tools-python",
+      "kind": "python",
+      "path": "tools/python",
+      "status": "active"
+    },
+    {
+      "id": "tests",
+      "kind": "python",
+      "path": "tests",
+      "status": "active"
+    },
+    {
+      "id": "benchmark",
+      "kind": "python",
+      "path": "Wasserkocher-Benchmark",
+      "status": "active"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+services:
+  # Run the same checks as .github/workflows/code-check.yml
+  #   docker compose run --rm checks
+  checks:
+    build: .
+    image: skyos-checks:latest
+
+  # Interactive shell inside the project (project files are mounted):
+  #   docker compose run --rm dev
+  dev:
+    build: .
+    image: skyos-checks:latest
+    working_dir: /skyos
+    volumes:
+      - .:/skyos
+    entrypoint: ["bash"]
+    stdin_open: true
+    tty: true

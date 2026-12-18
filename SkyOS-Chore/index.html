@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sky Meilin — Ein System, das alles verändert!!!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-black: #070709;
+      --bg-charcoal: #0e0e12;
+      --bg-card: #121217;
+      --text-white: #f7f7f9;
+      --text-muted: #b5b5c0;
+      --text-dim: #8a8a96;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.25);
+      --accent-red: #b81414;
+      --accent-red-hover: #d41919;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 75% 35%, rgba(255, 255, 255, 0.08), transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.06), transparent 40%),
+        linear-gradient(115deg, #050507 0%, #0b0b0f 55%, #16161d 100%);
+      padding: 5rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-copy p {
+      max-width: 540px;
+      margin-bottom: 1.25rem;
+      font-size: 1.02rem;
+      color: var(--text-muted);
+    }
+
+    .hero-copy .lead-highlight {
+      color: var(--text-white);
+      font-weight: 500;
+    }
+
+    .hero-copy .brand-statement {
+      color: #d8d8e2;
+      margin-top: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn-red {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: linear-gradient(135deg, var(--accent-red), #8c0c0c);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.95rem 1.65rem;
+      border-radius: 4px;
+      box-shadow: 0 8px 28px rgba(184, 20, 20, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-red:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--accent-red-hover), #a10f0f);
+      box-shadow: 0 12px 34px rgba(212, 25, 25, 0.48);
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .portrait-frame {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 4 / 5;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.14), rgba(10, 10, 14, 0.92) 70%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .portrait-frame::before {
+      content: "SKY MEILIN // AI CORE";
+      position: absolute;
+      top: 1.25rem;
+      left: 1.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .portrait-tag {
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* FEATURES SECTION */
+    .features-section {
+      background: var(--bg-charcoal);
+      padding: 5.5rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 3.5rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 2rem 1.35rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-soft);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 1.25rem;
+      color: var(--gold);
+    }
+
+    .feature-card h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      color: var(--text-white);
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* SYSTEM SHOWCASE SECTION */
+    .system-section {
+      position: relative;
+      padding: 6rem 1.5rem;
+      background:
+        radial-gradient(circle at 72% 55%, rgba(210, 25, 25, 0.28), transparent 45%),
+        radial-gradient(circle at 80% 35%, rgba(212, 175, 55, 0.12), transparent 35%),
+        linear-gradient(180deg, #09090c 0%, #060608 100%);
+    }
+
+    .system-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .system-copy .eyebrow {
+      text-align: left;
+    }
+
+    .system-copy h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.18;
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+    }
+
+    .checklist {
+      list-style: none;
+      margin-bottom: 2.25rem;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1rem;
+      color: var(--text-white);
+      margin-bottom: 0.7rem;
+    }
+
+    .checklist .check {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.92rem 1.5rem;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: #ffffff;
+    }
+
+    .desk-scene {
+      background:
+        radial-gradient(circle at 55% 50%, rgba(220, 30, 30, 0.35), rgba(10, 10, 14, 0.95) 70%);
+      border: 1px solid rgba(255, 70, 70, 0.22);
+      border-radius: 14px;
+      padding: 2.5rem;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .desk-badge {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .desk-caption h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .desk-caption p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* BANNER STRIP */
+    .tagline-strip {
+      background: #e9e9ec;
+      color: #141418;
+      text-align: center;
+      padding: 0.9rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .tagline-strip span.gold-accent {
+      color: #a67c00;
+    }
+
+    /* SIGNATURE BLOCK */
+    .signature-section {
+      background: #040406;
+      padding: 4.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .signature-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.1rem;
+      color: var(--gold);
+    }
+
+    .signature-script {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(2.8rem, 7vw, 4.5rem);
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+
+    .rose-icon {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .system-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 3.5rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .signature-lockup {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p>
+          Traffic, Content und Konsistenz laufen nicht so, wie sie sollten?
+          Workflows brechen, Automatisierung funktioniert nur teilweise –
+          oder gar nicht?
+        </p>
+        <p class="lead-highlight">
+          Das Problem ist nicht dein Einsatz.<br />
+          Dir fehlt ein System, das alles verbindet.
+        </p>
+        <p class="brand-statement">
+          <strong>Sky Meilin</strong> ist eine KI-gestützte digitale Assistenz
+          und gleichzeitig die Schnittstelle zu einem automatisierten Creator- und
+          Agency-System.<br />
+          Ein System, das Content, Reichweite und Prozesse zentral steuert – und
+          für dich arbeitet.
+        </p>
+        <a href="#system" class="btn-red">
+          Zugang zum System <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="portrait-frame">
+          <span class="portrait-tag">Agency Level Up // SkyOS</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <p class="eyebrow">Das erwartet dich</p>
+      <h2 class="section-title">Ein System. Alles verändert.</h2>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="18" y="18" width="28" height="28" rx="4" />
+            <rect x="25" y="25" width="14" height="14" rx="2" />
+            <path d="M24 10v8M32 10v8M40 10v8M24 46v8M32 46v8M40 46v8M10 24h8M10 32h8M10 40h8M46 24h8M46 32h8M46 40h8" />
+          </svg>
+          <h3>KI-gestützter Content</h3>
+          <p>Strategisch, kreativ und automatisiert.</p>
+        </article>
+
+        <article class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="24" cy="14" r="3.5" />
+            <circle cx="32" cy="12" r="3.5" />
+            <circle cx="40" cy="14" r="3.5" />
+            <path d="M14 23h36L37 38v14l-10-4V38L14 23z" stroke-linejoin="round" />
+          </svg>
+          <h3>Automatisierte Funnel &amp; Leads</h3>
+          <p>Anfragen und Kunden auf Knopfdruck.</p>
+        </article>
+
+        <article class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="10" y="14" width="44" height="32" rx="4" />
+            <path d="M10 23h44M24 52h16M32 46v6" />
+            <path d="M19 37l7-7 6 5 11-9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <h3>Zentrale Steuerung</h3>
+          <p>Alle Plattformen. Ein System.</p>
+        </article>
+
+        <article class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+            <ellipse cx="32" cy="20" rx="14" ry="5.5" />
+            <path d="M18 20v9c0 3 6.3 5.5 14 5.5s14-2.5 14-5.5v-9" />
+            <path d="M18 29v9c0 3 6.3 5.5 14 5.5s14-2.5 14-5.5v-9" />
+            <path d="M18 38v8c0 3 6.3 5.5 14 5.5s14-2.5 14-5.5v-8" />
+          </svg>
+          <h3>Planbare Monetarisierung</h3>
+          <p>Mehr Umsatz. Weniger Chaos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEM -->
+  <section class="system-section" id="system">
+    <div class="container system-grid">
+      <div class="system-copy">
+        <p class="eyebrow">Nicht mehr einzelne Tools.</p>
+        <h2>Sondern ein System, das für dich arbeitet.</h2>
+
+        <ul class="checklist">
+          <li><span class="check">&#10003;</span> Mehr Freiheit.</li>
+          <li><span class="check">&#10003;</span> Mehr Struktur.</li>
+          <li><span class="check">&#10003;</span> Mehr Ergebnisse.</li>
+        </ul>
+
+        <div class="cta-row">
+          <a href="#features" class="btn-red">
+            System ansehen <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://skymeilin.wordpress.com" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+            Mehr erfahren
+          </a>
+        </div>
+      </div>
+
+      <div class="desk-scene">
+        <span class="desk-badge">Autonomous Command Center</span>
+        <div class="desk-caption">
+          <h3>Zentrale Orchestrierung &amp; Workflows</h3>
+          <p>
+            Verbindet Content-Pipelines, Automatisierungen, Analytics und
+            Publishing in einem durchgängigen Ablauf.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAGLINE BANNER -->
+  <div class="tagline-strip">
+    Sky Meilin &middot; Digital. Automatisiert. <span class="gold-accent">Unaufhaltsam.</span>
+  </div>
+
+  <!-- SIGNATURE -->
+  <footer class="signature-section">
+    <div class="signature-lockup">
+      <span class="signature-script">Sky Meilin</span>
+      <svg class="rose-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M32 34c-4-5-11-4-12 2-1 6 5 11 12 14 7-3 13-8 12-14-1-6-8-7-12-2z" />
+        <path d="M32 24c-6-6-16-4-17 4-1 7 6 13 17 18 11-5 18-11 17-18-1-8-11-10-17-4z" />
+        <path d="M32 14c-8-7-21-4-22 6-1 9 8 16 22 23 14-7 23-14 22-23-1-10-14-13-22-6z" />
+        <path d="M26 52c2 3 10 3 12 0" stroke-linecap="round" />
+      </svg>
+    </div>
+  </footer>
+</body>
+</html>

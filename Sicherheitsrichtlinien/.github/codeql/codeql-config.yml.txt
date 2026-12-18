@@ -1,0 +1,17 @@
+name: "SkyOS CodeQL Config"
+
+# Optional: Pfade ausschließen, die nicht als Produktivcode analysiert werden sollen
+paths-ignore:
+  - "**/tests/**"
+  - "**/test/**"
+  - "**/dist/**"
+  - "**/build/**"
+  - "**/node_modules/**"
+  - "**/.venv/**"
+  - "**/venv/**"
+  - "**/*.min.js"
+
+# Optional: Zusätzliche Standard-Query-Suites aktivieren
+query-filters:
+  - exclude:
+      id: py/unused-local-variable

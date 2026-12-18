@@ -1,0 +1,7 @@
+{
+  "type": "plugin",
+  "runner": "node",
+  "owner": "studiosky",
+  "name": "rag-v1",
+  "revision": 8
+}

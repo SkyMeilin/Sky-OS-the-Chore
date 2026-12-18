@@ -1,0 +1,4 @@
+# fingers.list — Fingerprints bekannter Artefakte
+# Format: <sha256> <pfad-oder-beschreibung>
+# Wird von den Checks genutzt, um geaenderte Artefakte zu erkennen.
+# Neue Eintraege nur mit begruendeter Herkunft.

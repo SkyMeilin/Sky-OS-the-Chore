@@ -1,0 +1,14 @@
+* text=auto
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.py text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.kts text eol=lf
+*.kt text eol=lf
+*.png binary
+*.jpg binary
+*.jar binary
+*.db binary

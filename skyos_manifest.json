@@ -1,0 +1,24 @@
+{
+  "name": "SkyOS",
+  "version": "0.1.0",
+  "license": "GPL-3.0-only",
+  "platforms": [
+    "android",
+    "desktop",
+    "web"
+  ],
+  "application": {
+    "language": "Kotlin",
+    "ui": "Compose Multiplatform",
+    "androidBuild": "Android Gradle Plugin",
+    "javaVersion": 17
+  },
+  "tooling": {
+    "node": true,
+    "npm": true,
+    "python": ">=3.10",
+    "gradle": true,
+    "docker": true,
+    "dockerCompose": true
+  }
+}

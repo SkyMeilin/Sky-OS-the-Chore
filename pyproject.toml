@@ -1,0 +1,6 @@
+[project]
+name = "skyos-tools"
+version = "0.1.0"
+description = "Standard-library utilities for the SkyOS repository"
+requires-python = ">=3.10"
+dependencies = []

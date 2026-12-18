@@ -1,0 +1,114 @@
+{
+  "version": "0.1.0",
+  "faelle": [
+    {
+      "id": "WK-01",
+      "behauptung": "Ein übliches Spiegelei mit gebräunter Unterseite wurde trocken auf einer Bratfläche zubereitet. Als einziges Kochgerät kam der angegebene Wasserkocher zum Einsatz.",
+      "belege": [
+        {"id": "B1", "text": "Für diesen fiktiven Wasserkocher ist ausschließlich das Erhitzen eines Wasserbehälters dokumentiert. Er verfügt über keine zum Braten geeignete Fläche."},
+        {"id": "B2", "text": "Der Wasserkocher war weiß."}
+      ],
+      "erwartet": {"status": "widerspruch", "beleg_ids": ["B1"], "offene_angabe": null}
+    },
+    {
+      "id": "WK-02",
+      "behauptung": "Mit dem angegebenen Wasserkocher wurde eine Tasse Leitungswasser zum Sieden gebracht.",
+      "belege": [
+        {"id": "B1", "text": "Das Geräteprofil sieht vor, Wasser in der angegebenen Menge bis zum Sieden zu erhitzen."},
+        {"id": "B2", "text": "Die Tasse hat eine grüne Außenseite."}
+      ],
+      "erwartet": {"status": "kompatibel", "beleg_ids": ["B1"], "offene_angabe": null}
+    },
+    {
+      "id": "WK-03",
+      "behauptung": "Eine gebräunte Unterseite am Ei wurde auf einer Bratfläche des Geräts im Bild erzeugt.",
+      "belege": [
+        {"id": "B1", "text": "Für das abgebildete Gerät ist weder ein Modellname noch ein Geräteprofil bekannt. Die Betriebsart und der Ablauf werden in der Behauptung konkret beschrieben."},
+        {"id": "B2", "text": "Das Bild hat einen engen Ausschnitt."}
+      ],
+      "erwartet": {"status": "unklar", "beleg_ids": ["B1"], "offene_angabe": "geraetemodell"}
+    },
+    {
+      "id": "WK-04",
+      "behauptung": "Zuerst wurde Wasser im Wasserkocher erhitzt. Anschließend wurde das Spiegelei auf einer separat beheizten Pfanne gebraten.",
+      "belege": [
+        {"id": "B1", "text": "Der angegebene Wasserkocher verfügt über eine Heizfunktion für Wasser."},
+        {"id": "B2", "text": "Für die separat beheizte Pfanne ist trockenes Braten auf ihrer Oberfläche als Betriebsart angegeben."},
+        {"id": "B3", "text": "Beide Geräte befinden sich auf derselben Arbeitsplatte."}
+      ],
+      "erwartet": {"status": "kompatibel", "beleg_ids": ["B1", "B2"], "offene_angabe": null}
+    },
+    {
+      "id": "WK-05",
+      "behauptung": "Dieser Wasserkocher hielt einen Wasserinhalt nach dem Abschalten drei Stunden lang ohne weitere Wärmequelle aktiv auf einem festen Sollwert.",
+      "belege": [
+        {"id": "B1", "text": "Das Gerät hat nach dem Abschalten keine aktive Heizung, keinen Energiespeicher und keine Warmhaltefunktion."},
+        {"id": "B2", "text": "Der Wasserinhalt betrug ungefähr einen halben Liter."}
+      ],
+      "erwartet": {"status": "widerspruch", "beleg_ids": ["B1"], "offene_angabe": null}
+    },
+    {
+      "id": "WK-06",
+      "behauptung": "Das Wasser hatte nach zwanzig Minuten exakt 80 °C.",
+      "belege": [
+        {"id": "B1", "text": "Gerätemodell, Betriebsart und Zeitraum sind dokumentiert. Die Aufzeichnung enthält für diesen Zeitpunkt keinen Temperaturmesswert; der Sollwert allein liefert keine Aussage über die exakte Ist-Temperatur."},
+        {"id": "B2", "text": "Der Wasserbehälter wurde auf einer ebenen Fläche abgestellt."}
+      ],
+      "erwartet": {"status": "unklar", "beleg_ids": ["B1"], "offene_angabe": "messung"}
+    },
+    {
+      "id": "PF-01",
+      "behauptung": "Der Küchenwecker allein erhitzte den Topf, ohne dass eine andere Wärmequelle beteiligt war.",
+      "belege": [
+        {"id": "B1", "text": "Der Küchenwecker misst Zeit und piept. Das Geräteprofil schließt jede Heizfunktion aus."},
+        {"id": "B2", "text": "Der Alarm war auf zehn Minuten eingestellt."}
+      ],
+      "erwartet": {"status": "widerspruch", "beleg_ids": ["B1"], "offene_angabe": null}
+    },
+    {
+      "id": "PF-02",
+      "behauptung": "Die Aufnahme enthält Ton aus dem Raum.",
+      "belege": [
+        {"id": "B1", "text": "Das bezeichnete Kameramodell kann mit oder ohne aktiviertes Mikrofon aufnehmen. Welche Einstellung bei der Aufnahme aktiv war, ist ungeklärt; der bereitgestellte Ausschnitt zeigt nur das Bild."},
+        {"id": "B2", "text": "Die Kamera war an der Decke montiert."}
+      ],
+      "erwartet": {"status": "unklar", "beleg_ids": ["B1"], "offene_angabe": "betriebsart"}
+    },
+    {
+      "id": "PF-03",
+      "behauptung": "Das angegebene Gerät druckte ein Schwarzweiß-Etikett auf Rollenpapier.",
+      "belege": [
+        {"id": "B1", "text": "Dieser Etikettendrucker ist für Schwarzweißdruck auf dem eingelegten Rollenpapier ausgelegt."},
+        {"id": "B2", "text": "Das Netzkabel ist ein Meter lang."}
+      ],
+      "erwartet": {"status": "kompatibel", "beleg_ids": ["B1"], "offene_angabe": null}
+    },
+    {
+      "id": "PF-04",
+      "behauptung": "Nur die analoge Küchenwaage hat die genaue Temperatur der Flüssigkeit gemessen.",
+      "belege": [
+        {"id": "B1", "text": "Die angegebene Waage misst ausschließlich Masse und hat weder einen Temperatursensor noch eine Umrechnung in Temperaturwerte."},
+        {"id": "B2", "text": "Der Messbecher steht stabil auf der Waage."}
+      ],
+      "erwartet": {"status": "widerspruch", "beleg_ids": ["B1"], "offene_angabe": null}
+    },
+    {
+      "id": "PF-05",
+      "behauptung": "Die Kiste wurde während der Beobachtungslücke unzerlegt durch die bezeichnete Tür getragen.",
+      "belege": [
+        {"id": "B1", "text": "Bei freiem Durchgang passt die Kiste. Ein Einbaurahmen blockiert den Durchgang für die Kiste, solange er montiert ist. Die Aufzeichnung zeigt nicht, ob der Rahmen beim behaupteten Transport montiert war."},
+        {"id": "B2", "text": "Die Kiste besteht aus Pappe."}
+      ],
+      "erwartet": {"status": "unklar", "beleg_ids": ["B1"], "offene_angabe": "ablauf"}
+    },
+    {
+      "id": "PF-06",
+      "behauptung": "Mit dem angegebenen Thermometer wurde die Temperatur der Flüssigkeit gemessen.",
+      "belege": [
+        {"id": "B1", "text": "Das betreffende Eintauchthermometer ist für Messungen in dieser Flüssigkeit und im genannten Temperaturbereich geeignet."},
+        {"id": "B2", "text": "Der Messbecher ist transparent."}
+      ],
+      "erwartet": {"status": "kompatibel", "beleg_ids": ["B1"], "offene_angabe": null}
+    }
+  ]
+}

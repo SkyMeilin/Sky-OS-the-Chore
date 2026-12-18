@@ -1,3 +1,5 @@
+@file:OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -33,8 +35,12 @@ kotlin {
             implementation(libs.androidx.activity.compose)
         }
 
-        desktopMain.dependencies {
-            implementation(compose.desktop.currentOs)
+        // `desktopMain` is created by jvm("desktop") above, so no Gradle Kotlin DSL
+        // accessor exists at script compilation time - resolve it by name instead.
+        val desktopMain by getting {
+            dependencies {
+                implementation(compose.desktop.currentOs)
+            }
         }
     }
 }

@@ -29,8 +29,6 @@ jobs:
             build-mode: none
           - language: python
             build-mode: none
-          - language: java-kotlin
-            build-mode: manual
 
     steps:
       - name: Check out repository

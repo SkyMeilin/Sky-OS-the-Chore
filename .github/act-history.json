@@ -1,5 +1,11 @@
 [
   {
+    "workflow": "code-check.yml",
+    "command": "act push -W .github\\workflows\\code-check.yml",
+    "success": true,
+    "timestamp": "2026-12-19T07:13:49.019Z"
+  },
+  {
     "workflow": "Dry run",
     "command": "act -n",
     "success": true,

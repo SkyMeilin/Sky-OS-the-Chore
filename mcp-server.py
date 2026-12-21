@@ -109,6 +109,16 @@ TOOLS: list[dict[str, Any]] = [
         "description": "Liest den SkyOS Master Reset Point im Projektordner docs/.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
+    {
+        "name": "update_safepoint",
+        "description": "Haengt nach ausdruecklicher Bestaetigung einen Statusvermerk an docs/safepoint_updates.md an.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"note": {"type": "string", "minLength": 1, "maxLength": 4000}, "confirm": {"type": "boolean"}},
+            "required": ["note", "confirm"],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -271,6 +281,18 @@ def handle(method: str, params: dict[str, Any]) -> Any:
         if name == "read_safepoint":
             safe_point = ROOT / "docs" / "MASTER_RESET_POINT_V2.md"
             return {"content": [{"type": "text", "text": read_file(safe_point.relative_to(ROOT).as_posix())}]}
+        if name == "update_safepoint":
+            note = str(arguments.get("note", "")).strip()
+            if not note:
+                raise ValueError("Statusvermerk darf nicht leer sein")
+            if len(note) > 4000:
+                raise ValueError("Statusvermerk darf maximal 4000 Zeichen lang sein")
+            if arguments.get("confirm") is not True:
+                return {"content": [{"type": "text", "text": json.dumps({"status": "human_gate_required", "target": "docs/safepoint_updates.md", "note": note}, ensure_ascii=False)}]}
+            destination = ROOT / "docs" / "safepoint_updates.md"
+            with destination.open("a", encoding="utf-8", newline="\n") as stream:
+                stream.write(f"\n## Status update\n\n{note}\n")
+            return {"content": [{"type": "text", "text": "Statusvermerk angehaengt."}]}
         raise ValueError(f"unbekanntes Tool: {name}")
     raise ValueError(f"unbekannte Methode: {method}")
 

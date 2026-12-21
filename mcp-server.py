@@ -135,11 +135,10 @@ TOOLS: list[dict[str, Any]] = [
 def workspace_status() -> dict[str, Any]:
     """Git-Status lesen; keine Dateien werden verändert."""
     try:
-        result = subprocess.run(
-            ["git", "status", "--short"], cwd=ROOT, capture_output=True,
-            text=True, timeout=10, check=True,
-        )
-        return {"root": str(ROOT), "git_status": result.stdout.splitlines()}
+        branch = git_read("branch", "--show-current").strip()
+        head = git_read("log", "-1", "--format=%h %s").strip()
+        status = git_read("status", "--short").splitlines()
+        return {"root": str(ROOT), "branch": branch, "head": head, "git_status": status}
     except (OSError, subprocess.SubprocessError) as error:
         return {"root": str(ROOT), "git_status_error": str(error)}
 

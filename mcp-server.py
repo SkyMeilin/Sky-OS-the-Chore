@@ -44,6 +44,29 @@ TOOLS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "read_file",
+        "description": "Liest eine Textdatei relativ zum Workspace; maximal 200 KB.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"path": {"type": "string"}},
+            "required": ["path"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "search_files",
+        "description": "Sucht einen Textausdruck in Workspace-Textdateien.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string"},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 100},
+            },
+            "required": ["query"],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -74,6 +97,40 @@ def list_files(limit: int = 200) -> list[str]:
             if len(files) >= safe_limit:
                 return files
     return files
+
+
+def workspace_file(relative_path: str) -> Path:
+    """Resolve a file path without allowing traversal or symlink escape."""
+    candidate = (ROOT / relative_path).resolve(strict=True)
+    if not candidate.is_relative_to(ROOT) or not candidate.is_file():
+        raise ValueError("Pfad muss eine Datei innerhalb des Workspaces sein")
+    if candidate.stat().st_size > 200_000:
+        raise ValueError("Datei ist groesser als 200 KB")
+    return candidate
+
+
+def read_file(relative_path: str) -> str:
+    return workspace_file(relative_path).read_text(encoding="utf-8")
+
+
+def search_files(query: str, limit: int = 30) -> list[dict[str, Any]]:
+    if not query.strip():
+        raise ValueError("Suchtext darf nicht leer sein")
+    matches: list[dict[str, Any]] = []
+    for relative in list_files(500):
+        path = ROOT / relative
+        if path.suffix.lower() not in {".py", ".md", ".json", ".yaml", ".yml", ".toml", ".txt", ".ts", ".tsx", ".kt", ".kts"}:
+            continue
+        try:
+            content = workspace_file(relative).read_text(encoding="utf-8")
+        except (OSError, UnicodeError, ValueError):
+            continue
+        for line_number, line in enumerate(content.splitlines(), 1):
+            if query.casefold() in line.casefold():
+                matches.append({"path": relative, "line": line_number, "text": line[:500]})
+                if len(matches) >= max(1, min(int(limit), 100)):
+                    return matches
+    return matches
 
 
 def project_info() -> dict[str, Any]:
@@ -116,6 +173,11 @@ def handle(method: str, params: dict[str, Any]) -> Any:
             return {"content": [{"type": "text", "text": json.dumps(workspace_status(), ensure_ascii=False)}]}
         if name == "list_files":
             return {"content": [{"type": "text", "text": json.dumps(list_files(params.get("limit", 200)), ensure_ascii=False)}]}
+        if name == "read_file":
+            return {"content": [{"type": "text", "text": read_file(str(params.get("path", "")))}]}
+        if name == "search_files":
+            results = search_files(str(params.get("query", "")), params.get("limit", 30))
+            return {"content": [{"type": "text", "text": json.dumps(results, ensure_ascii=False)}]}
         raise ValueError(f"unbekanntes Tool: {name}")
     raise ValueError(f"unbekannte Methode: {method}")
 

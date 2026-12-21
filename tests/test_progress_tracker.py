@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from progress_tracker import CARDS, ProgressTracker  # noqa: E402
+from packages.progress_tracker import CARDS, ProgressTracker  # noqa: E402
 
 
 class ProgressTrackerTests(unittest.TestCase):

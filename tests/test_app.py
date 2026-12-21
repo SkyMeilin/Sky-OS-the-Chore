@@ -14,7 +14,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import app as skyos_app  # noqa: E402
-from progress_tracker import ProgressTracker  # noqa: E402
+from packages.progress_tracker import ProgressTracker  # noqa: E402
 
 
 class AppTests(unittest.TestCase):

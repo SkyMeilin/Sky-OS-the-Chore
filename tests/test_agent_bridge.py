@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from skyos_agent_bridge import run_self_test  # noqa: E402
+from packages.skyos_agent_bridge import run_self_test  # noqa: E402
 
 
 class AgentBridgeTests(unittest.TestCase):

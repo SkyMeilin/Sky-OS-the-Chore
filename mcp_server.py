@@ -8,7 +8,7 @@ from typing import Any
 from mcp.server.fastmcp import FastMCP  # pyright: ignore[reportMissingImports, reportUnknownVariableType, reportAttributeAccessIssue]
 
 from app import component_status, status_payload
-from progress_tracker import ProgressTracker
+from packages.progress_tracker import ProgressTracker
 from skyos.security_agent import SecurityAgent
 from skyos.seal import verify_seal
 from skyos.worm_ledger import verify_chain

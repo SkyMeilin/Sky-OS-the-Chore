@@ -217,7 +217,7 @@ Aktueller Ledger-Status für das Wissens-Update:
 | Datenbank-Architektur | PostgreSQL 16 + WORM-Trigger (`fn_reject_audit_tampering`) | Blockiert jegliche UPDATE- oder DELETE-Befehle in Zone C; Stratum-1 PTP Drift <= 1,2 ms. |
 | Fortschritts-Tracking | `progress_tracker.db` (SQLite, 12 Aktionskarten) + `progress_tracker.py` | Karten 0–11 mit Kategorien Setup, Security, Git, Config, VS Code, Legal, Data Level L4, Security Agent, Monitoring, Core DB, Deployment. |
 | Siegel-Datei | `data/L4_organized/seal.json` | Maschinenlesbarer Nachweis über Asset-Hash, WORM-Block und Ledger-Spitze; Prüfung über `scripts/seal_docs.py --verify`. |
-| Code-Module | `skyos/`, `app.py`, `security_agent.py`, `progress_tracker.py`, `skyos_agent_bridge.py`, `tests/` | Implementierung der Kernbausteine (Orchestrator, WORM-Ledger, Siegel, Security-Agent, BOS-Container, 4-Stufen-Labor, Rollen-Agenten, MCP-Bridge, HTTP-App) mit Tests. |
+| Code-Module | `skyos/`, `app.py`, `progress_tracker.py`, `skyos_agent_bridge.py`, `tests/` | Implementierung der Kernbausteine (Orchestrator, WORM-Ledger, Siegel, Security-Agent, BOS-Container, 4-Stufen-Labor, Rollen-Agenten, MCP-Bridge, HTTP-App) mit Tests. |
 
 ## 6. Quellenverzeichnis [1]–[38]
 

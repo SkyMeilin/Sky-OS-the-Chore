@@ -12,7 +12,7 @@ Standardbibliothek.
 | WORM-Ledger | `skyos/worm_ledger.py` | Append-only Audit-Log mit SHA-256-Hash-Kette |
 | Dokument-Siegel | `skyos/seal.py` | Versiegelt die Wissensdatenbank (`data/L4_organized/seal.json`) |
 | Progress-Tracker | `progress_tracker.py` | SQLite mit 12 Aktionskarten (0-11) |
-| Security-Agent | `security_agent.py` | PII-Filter, Secrets-Erkennung, Kommando-Guard |
+| Security-Agent | `skyos/security_agent.py` | PII-Filter, Secrets-Erkennung, Kommando-Guard |
 | Rollen-Agenten | `skyos/agents.py` | Planer, Anwalt, Validierung, Support |
 | BOS/KRITIS-Container | `skyos/bos_container.py` | DIN 14505 / DIN 30722-1 Validierung |
 | 4-Stufen-Labor | `skyos/labor_prinzip.py` | Audits und Zertifikate (Score, SHA-256, optional Ed25519) |
@@ -51,7 +51,7 @@ pytest -q
 ```sh
 python progress_tracker.py summary
 python progress_tracker.py update 0 --percent 100 --note "Setup abgeschlossen"
-python security_agent.py scan --text "Kontakt test@example.com"
+python -m skyos.security_agent scan --text "Kontakt test@example.com"
 python scripts/seal_docs.py --verify
 python app.py --host 127.0.0.1 --port 8080
 ```

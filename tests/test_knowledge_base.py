@@ -45,7 +45,7 @@ class KnowledgeBaseTests(unittest.TestCase):
             "skyos/bos_container.py",
             "skyos/labor_prinzip.py",
             "progress_tracker.py",
-            "security_agent.py",
+            "skyos/security_agent.py",
             "app.py",
             "skyos_agent_bridge.py",
             "data/L4_organized/worm_ledger.jsonl",

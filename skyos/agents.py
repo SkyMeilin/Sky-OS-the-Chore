@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from security_agent import SecurityAgent
+from skyos.security_agent import SecurityAgent
 
 AGENT_ROLES: dict[str, str] = {
     "planer": "Anforderungen zerlegen und Ablaufplan mit Vor-/Nachbedingungen erstellen",

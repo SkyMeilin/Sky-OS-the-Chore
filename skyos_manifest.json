@@ -28,7 +28,7 @@
     "bosContainerPlanner": "skyos/bos_container.py",
     "fourStageLab": "skyos/labor_prinzip.py",
     "agents": "skyos/agents.py",
-    "securityAgent": "security_agent.py",
+    "securityAgent": "skyos/security_agent.py",
     "progressTracker": "progress_tracker.py",
     "agentBridge": "skyos_agent_bridge.py",
     "httpApp": "app.py",

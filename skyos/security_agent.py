@@ -69,7 +69,7 @@ class Finding:
 class SecurityAgent:
     """Prueft Texte auf Secrets/PII und Befehle auf erlaubte Muster."""
 
-    findings: list[Finding] = field(default_factory=list)
+    findings: list[Finding] = field(default_factory=list[Finding])
 
     def scan_text(self, text: str) -> list[Finding]:
         results: list[Finding] = []
@@ -149,11 +149,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     agent = SecurityAgent()
     if args.command == "scan":
+        findings: list[dict[str, Any]]
         if args.file:
             findings = [item.as_dict() for item in agent.scan_file(args.file)]
         else:
             findings = [item.as_dict() for item in agent.scan_text(args.text or "")]
-        payload = {"ok": not findings, "findings": findings}
+        payload: dict[str, Any] = {"ok": not findings, "findings": findings}
         if args.json:
             print(json.dumps(payload, indent=2, ensure_ascii=False))
         else:

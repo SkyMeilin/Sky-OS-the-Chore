@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from security_agent import SecurityAgent, guard_command, scan_text  # noqa: E402
+from skyos.security_agent import SecurityAgent, guard_command, scan_text  # noqa: E402
 
 
 class SecurityAgentTests(unittest.TestCase):

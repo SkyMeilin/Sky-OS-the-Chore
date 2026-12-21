@@ -37,7 +37,7 @@ EVENT_TYPE_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,79}$")
 COMPONENT_FILES: dict[str, str] = {
     "system-orchestrator": "skyos/orchestrator.py",
     "worm-ledger": "skyos/worm_ledger.py",
-    "sed-security-agent": "security_agent.py",
+    "sed-security-agent": "skyos/security_agent.py",
     "progress-tracker": "progress_tracker.py",
     "bos-container-planner": "skyos/bos_container.py",
     "four-stage-lab": "skyos/labor_prinzip.py",

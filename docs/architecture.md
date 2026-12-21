@@ -13,7 +13,7 @@
 - **WORM-Ledger** (`skyos/worm_ledger.py`): append-only JSONL mit SHA-256-Hash-Kette, `verify_chain` erkennt Manipulation und geloeschte Eintraege.
 - **Dokument-Siegel** (`skyos/seal.py`, `scripts/seal_docs.py`): versiegelt die Wissensdatenbank und prueft `data/L4_organized/seal.json`.
 - **Progress-Tracker** (`progress_tracker.py`): SQLite-Datenbank mit 12 Aktionskarten (0-11) inklusive Historie.
-- **Security-Agent** (`security_agent.py`): PII-Filterung, Secrets-Erkennung, Kommando-Guard.
+- **Security-Agent** (`skyos/security_agent.py`): PII-Filterung, Secrets-Erkennung, Kommando-Guard.
 - **Rollen-Agenten** (`skyos/agents.py`): Planer-, Anwalts-, Validierungs- und Support-Agent.
 - **BOS/KRITIS-Container** (`skyos/bos_container.py`): Validierung nach DIN 14505 / DIN 30722-1 inkl. `complianceLog`.
 - **4-Stufen-Laborprinzip** (`skyos/labor_prinzip.py`): Dokumenten-Agent, Analyst, Gutachter-Agent, Ombudsstelle; Zertifikate mit SHA-256 und optionaler Ed25519-Signatur.

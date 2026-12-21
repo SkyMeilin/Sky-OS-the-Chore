@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Callable
 
-from security_agent import SecurityAgent
+from skyos.security_agent import SecurityAgent
 from skyos.worm_ledger import append_event
 
 VERBS: tuple[str, ...] = (

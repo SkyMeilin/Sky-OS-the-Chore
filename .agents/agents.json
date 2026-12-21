@@ -17,7 +17,7 @@
     {
       "id": "sicherheits-agent",
       "role": "Security / PII- und Secrets-Schutz",
-      "module": "security_agent.py",
+      "module": "skyos/security_agent.py",
       "class": "SecurityAgent"
     },
     {

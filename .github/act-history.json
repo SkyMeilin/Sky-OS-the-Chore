@@ -1,5 +1,23 @@
 [
   {
+    "workflow": "stale.yml",
+    "command": "act pull_request -W .github\\workflows\\stale.yml",
+    "success": true,
+    "timestamp": "2026-12-21T21:52:36.766Z"
+  },
+  {
+    "workflow": "Dry run",
+    "command": "act -n",
+    "success": true,
+    "timestamp": "2026-12-21T21:52:17.173Z"
+  },
+  {
+    "workflow": "stale.yml",
+    "command": "act push -W .github\\workflows\\stale.yml",
+    "success": true,
+    "timestamp": "2026-12-21T21:52:07.352Z"
+  },
+  {
     "workflow": "ci.yml",
     "command": "act push -W .github\\workflows\\ci.yml",
     "success": true,

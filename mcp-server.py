@@ -67,6 +67,20 @@ TOOLS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "git_diff",
+        "description": "Liefert den aktuellen Git-Diff; Ausgabe wird begrenzt.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+    {
+        "name": "git_log",
+        "description": "Liefert die letzten Git-Commits in Kurzform.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"limit": {"type": "integer", "minimum": 1, "maximum": 50}},
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -80,6 +94,14 @@ def workspace_status() -> dict[str, Any]:
         return {"root": str(ROOT), "git_status": result.stdout.splitlines()}
     except (OSError, subprocess.SubprocessError) as error:
         return {"root": str(ROOT), "git_status_error": str(error)}
+
+
+def git_read(*args: str, timeout: float = 10) -> str:
+    result = subprocess.run(
+        ["git", *args], cwd=ROOT, capture_output=True, text=True,
+        timeout=timeout, check=True,
+    )
+    return result.stdout
 
 
 def list_files(limit: int = 200) -> list[str]:
@@ -181,6 +203,13 @@ def handle(method: str, params: dict[str, Any]) -> Any:
         if name == "search_files":
             results = search_files(str(arguments.get("query", "")), arguments.get("limit", 30))
             return {"content": [{"type": "text", "text": json.dumps(results, ensure_ascii=False)}]}
+        if name == "git_diff":
+            diff = git_read("diff", "--no-ext-diff", "--", timeout=10)
+            return {"content": [{"type": "text", "text": diff[:50_000]}]}
+        if name == "git_log":
+            count = max(1, min(int(arguments.get("limit", 10)), 50))
+            log = git_read("log", f"-{count}", "--oneline", "--decorate")
+            return {"content": [{"type": "text", "text": log}]}
         raise ValueError(f"unbekanntes Tool: {name}")
     raise ValueError(f"unbekannte Methode: {method}")
 

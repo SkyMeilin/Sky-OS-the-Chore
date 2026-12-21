@@ -157,6 +157,9 @@ def handle(method: str, params: dict[str, Any]) -> Any:
         return {"tools": TOOLS}
     if method == "tools/call":
         name = params.get("name")
+        arguments = params.get("arguments", {})
+        if not isinstance(arguments, dict):
+            raise ValueError("arguments muss ein Objekt sein")
         if name == "ping":
             return {"content": [{"type": "text", "text": "pong"}]}
         if name == "project_info":
@@ -172,11 +175,11 @@ def handle(method: str, params: dict[str, Any]) -> Any:
         if name == "workspace_status":
             return {"content": [{"type": "text", "text": json.dumps(workspace_status(), ensure_ascii=False)}]}
         if name == "list_files":
-            return {"content": [{"type": "text", "text": json.dumps(list_files(params.get("limit", 200)), ensure_ascii=False)}]}
+            return {"content": [{"type": "text", "text": json.dumps(list_files(arguments.get("limit", 200)), ensure_ascii=False)}]}
         if name == "read_file":
-            return {"content": [{"type": "text", "text": read_file(str(params.get("path", "")))}]}
+            return {"content": [{"type": "text", "text": read_file(str(arguments.get("path", "")))}]}
         if name == "search_files":
-            results = search_files(str(params.get("query", "")), params.get("limit", 30))
+            results = search_files(str(arguments.get("query", "")), arguments.get("limit", 30))
             return {"content": [{"type": "text", "text": json.dumps(results, ensure_ascii=False)}]}
         raise ValueError(f"unbekanntes Tool: {name}")
     raise ValueError(f"unbekannte Methode: {method}")

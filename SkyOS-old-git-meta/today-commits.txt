@@ -1,0 +1,12 @@
+﻿90d7745 Drop dead nsolid-plugin manifest: remove broken scripts and dangling dist/skills/scripts references, rename to skyos with a working check script
+ad01fbe fix: update Dockerfile to use Debian base images for Node.js and Python; modify requirements for project check command
+051c571 Remove dead package (2).json duplicate; fix stale npm run check reference in REQUIREMENTS.md
+47eebce refactor: update imports to use node: prefix and clean up Dockerfile for Alpine compatibility
+66b6863 Remove leftover artifact files (duplicate init copies, typo template, nested .github)
+faa3fb2 Restore .clinerules; report MCP router target errors instead of swallowing them; add root mcp-server.py
+85859e4 	modified:   Agency-Level-Up/mcp-router.py 	modified:   Sicherheitsrichtlinien/.github/mcp-router.py 	modified:   Sicherheitsrichtlinien/mcp-router.py 	modified:   SkyOS-Chore/mcp-router.py 	modified:   mcp_router.py
+29f3c25 fix: Update Dockerfile to ensure package lists are cleaned and add delimiter option for CSV sanitization
+e5ff90e Implement minimal MCP-Router and MCP-Server with JSON-RPC support
+2b46064 	deleted:    .clinerules 	new file:   .dockerignore 	modified:   .github/act-history.json 	new file:   .sky_os.md 	new file:   Agency-Level-Up/.github/depebdabot.yml 	modified:   Dockerfile 	modified:   SkyOS-Chore/skyos_manifest.json 	new file:   docker-compose.yml 	modified:   skyos_manifest.json
+d948174 Add .clinerules to protect benchmark data and keep commits with the lead
+b9a519d Restore 12 benchmark cases in faelle.json (accidentally emptied in 40ca40c)

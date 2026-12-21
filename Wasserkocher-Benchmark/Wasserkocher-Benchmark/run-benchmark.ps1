@@ -4,4 +4,4 @@
 # Optional mit eigenen Argumenten, z. B.:
 #   .\run-benchmark.ps1 --bericht ergebnis.json
 Set-Location $PSScriptRoot
-& python benchmark.py --model qwen3:4b @args
+& python benchmark.py @args

@@ -6,6 +6,7 @@ import hashlib
 from email.message import Message
 from http.client import HTTPException
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -214,10 +215,19 @@ def summarize(results: list[dict[str, Any]]) -> dict[str, int]:
     }
 
 
-def main():
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", default="qwen3:4b", help="Installiertes Ollama-Modell.")
-    parser.add_argument("--url", type=local_endpoint, default="http://127.0.0.1:11434")
+    parser.add_argument(
+        "--model",
+        default=os.environ.get("SKYOS_MODEL", "").strip() or "qwen3:4b",
+        help="Installiertes Ollama-Modell (überschreibt SKYOS_MODEL).",
+    )
+    parser.add_argument(
+        "--url",
+        type=local_endpoint,
+        default=os.environ.get("SKYOS_MODEL_URL", "http://127.0.0.1:11434"),
+        help="Lokale Ollama-Adresse (überschreibt SKYOS_MODEL_URL).",
+    )
     parser.add_argument("--timeout", type=positive_seconds, default=180, help="Sekunden pro Anfrage.")
     parser.add_argument("--fall", action="append", help="Nur diese Fall-ID ausführen, wiederholbar.")
     parser.add_argument("--bericht", type=Path, help="Optionaler Dateipfad für die JSON-Auswertung.")
@@ -279,4 +289,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit('__main__')()
+    sys.exit(main())

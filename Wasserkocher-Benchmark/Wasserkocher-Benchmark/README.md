@@ -2,23 +2,32 @@
 
 Zwölf fiktive Fälle prüfen, ob ein lokales Modell eine technische Behauptung anhand der vorhandenen Belege beurteilt. Die Sollwerte sind gleichmäßig verteilt. Vier Fälle erwarten **kompatibel**, vier **widerspruch** und vier **unklar**.
 
-## Start unter Windows
+## Start im SkyOS-Workspace
 
-Entpacke die Dateien und öffne PowerShell im entpackten Ordner. Der Benchmark braucht Python 3 und deinen laufenden lokalen Ollama-Server mit installiertem `qwen3:4b`.
+Der Benchmark verwendet standardmäßig `qwen3:4b` auf `http://127.0.0.1:11434`. Wie das SkyOS-Beispiel liest er `SKYOS_MODEL` und `SKYOS_MODEL_URL`; Kommandozeilenargumente `--model` und `--url` haben Vorrang. Python 3 und ein laufender lokaler Ollama-Server mit installiertem Modell werden benötigt.
+
+Optional kannst du Modell und Serveradresse wie im restlichen Workspace in PowerShell setzen:
+
+```powershell
+$env:SKYOS_MODEL = "qwen3:4b"
+$env:SKYOS_MODEL_URL = "http://127.0.0.1:11434"
+```
 
 Ein einzelner Fall zum Einstieg
 
 ```powershell
-python .\benchmark.py --fall WK-01
+python .\Wasserkocher-Benchmark\Wasserkocher-Benchmark\benchmark.py --fall WK-01
 ```
 
 Der vollständige Lauf mit einem lokal gespeicherten Ergebnisbericht
 
 ```powershell
-python .\benchmark.py --bericht ergebnis-qwen3-4b.json
+python .\Wasserkocher-Benchmark\Wasserkocher-Benchmark\benchmark.py --bericht ergebnis-qwen3-4b.json
 ```
 
 Mit `--model <modellname>` nutzt du ein anderes installiertes Modell. Mit `--timeout 300` verlängerst du die Wartezeit für langsame Anfragen. Die lokale Standardadresse ist `http://127.0.0.1:11434`.
+
+Alternativ kannst du `.\Wasserkocher-Benchmark\Wasserkocher-Benchmark\run-benchmark.ps1` ausführen; es übernimmt Modell und URL aus der Umgebung.
 
 ## Auswertung
 

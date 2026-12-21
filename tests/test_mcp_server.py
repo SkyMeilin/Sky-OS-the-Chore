@@ -3,6 +3,7 @@
 import importlib.util
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +39,20 @@ class WorkspaceToolTests(unittest.TestCase):
             {"name": "update_safepoint", "arguments": {"note": "preview", "confirm": False}},
         )
         self.assertIn("human_gate_required", result["content"][0]["text"])
+
+    def test_postgres_status_does_not_require_or_expose_a_dsn(self):
+        with patch.dict("os.environ", {"DATABASE_URL": ""}):
+            result = mcp.handle("tools/call", {"name": "postgres_status", "arguments": {}})
+        self.assertIn('"configured": false', result["content"][0]["text"])
+
+    def test_huggingface_call_requires_external_policy_gate(self):
+        result = mcp.handle(
+            "tools/call",
+            {"name": "huggingface_model_metadata", "arguments": {
+                "model_id": "org/model", "confirm_external": False,
+            }},
+        )
+        self.assertIn("policy_gate_required", result["content"][0]["text"])
 
 
 if __name__ == "__main__":

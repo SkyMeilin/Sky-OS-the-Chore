@@ -134,6 +134,24 @@ TOOLS: list[dict[str, Any]] = [
         "description": "Prueft lokale GitHub-CLI-Anmeldung und Git-Remote-Konfiguration, ohne Tokens auszugeben.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
+    {
+        "name": "postgres_status",
+        "description": "Prueft PostgreSQL lokal, ohne DATABASE_URL oder Daten auszugeben.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+    {
+        "name": "huggingface_model_metadata",
+        "description": "Laedt nach expliziter Freigabe Metadaten zu einer Hugging-Face-Modell-ID.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "model_id": {"type": "string", "minLength": 1, "maxLength": 200},
+                "confirm_external": {"type": "boolean"},
+            },
+            "required": ["model_id", "confirm_external"],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -346,6 +364,29 @@ def handle(method: str, params: dict[str, Any]) -> Any:
                 authenticated = False
                 detail = "GitHub-CLI-Status konnte nicht gelesen werden"
             return {"content": [{"type": "text", "text": json.dumps({"authenticated": authenticated, "detail": detail, "remotes": remotes}, ensure_ascii=False)}]}
+        if name == "postgres_status":
+            from src.skyos.database import database_status
+
+            return {"content": [{"type": "text", "text": json.dumps(database_status(), ensure_ascii=False)}]}
+        if name == "huggingface_model_metadata":
+            model_id = str(arguments.get("model_id", "")).strip()
+            if arguments.get("confirm_external") is not True:
+                return {
+                    "content": [{"type": "text", "text": json.dumps({
+                        "status": "policy_gate_required",
+                        "destination": "huggingface.co",
+                        "request": {"model_id": model_id, "fields": "public model metadata"},
+                    }, ensure_ascii=False)}]
+                }
+            from src.skyos.huggingface import model_metadata
+
+            try:
+                result = model_metadata(model_id)
+            except (ValueError, RuntimeError) as error:
+                result = {"status": "error", "detail": str(error)}
+            except Exception as error:
+                result = {"status": "error", "error_type": type(error).__name__}
+            return {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}]}
         raise ValueError(f"unbekanntes Tool: {name}")
     raise ValueError(f"unbekannte Methode: {method}")
 

@@ -22,3 +22,13 @@ python .\src\main.py "Wobei kannst du mir helfen?"
 ```
 
 Set `SKYOS_MODEL_URL` only when the server does not use the default local address.
+
+## PostgreSQL and Hugging Face
+
+Copy `.env.example` to `.env`, then set `POSTGRES_USER` and `POSTGRES_PASSWORD` locally. Start PostgreSQL with:
+
+```powershell
+docker compose up -d postgres
+```
+
+The root MCP server exposes `postgres_status` for a local connectivity check. Hugging Face model metadata is available through `huggingface_model_metadata`; the call requires the MCP argument `confirm_external: true` before it contacts `huggingface.co`. Set `HF_TOKEN` in the local `.env` only when private model access is required.

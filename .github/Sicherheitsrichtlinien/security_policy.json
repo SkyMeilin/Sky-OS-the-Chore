@@ -1,0 +1,28 @@
+{
+  "policy_version": "1",
+  "name": "SkyOS Sicherheitsrichtlinie",
+  "principles": [
+    "Secrets stehen nur in der lokalen .env, nie im Code",
+    "Keine Ausfuehrung nicht verifizierter Skripte",
+    "Airgap: keine Verbindungen nach aussen ausser der Allowlist",
+    "Jede Aenderung braucht einen gruenen Testlauf"
+  ],
+  "checks": [
+    {
+      "id": "no-secrets-in-code",
+      "severity": "high",
+      "command": "grep -rE '(api[_-]?key|token)\\s*=' --include='*.py' ."
+    },
+    {
+      "id": "tests-green",
+      "severity": "high",
+      "command": "python -m unittest discover -s tests"
+    },
+    {
+      "id": "structure",
+      "severity": "medium",
+      "command": "node tools/node/check-project.mjs"
+    }
+  ],
+  "incident_contact": "<SLOT>"
+}

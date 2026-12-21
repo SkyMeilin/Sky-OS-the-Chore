@@ -1,0 +1,22 @@
+{
+  "files.encoding": "utf8",
+  "python.defaultInterpreterPath": "C:/Users/agenc/AppData/Local/Programs/Python/Python312/python.exe",
+  "python.analysis.exclude": [
+    "**/SkyOS-backup/**",
+    "**/SkyOS-old-git-meta/**",
+    "**/node_modules/**",
+    "**/.gradle/**",
+    "**/build/**",
+    "**/.venv/**"
+  ],
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.gradle": true,
+    "**/build": true,
+    "**/node_modules": true,
+    "**/.tmp.drivedownload": true,
+    "**/.tmp.driveupload": true
+  },
+  "java.configuration.updateBuildConfiguration": "interactive"
+}

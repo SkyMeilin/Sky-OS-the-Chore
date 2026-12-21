@@ -15,9 +15,6 @@
     "**/build": true,
     "**/node_modules": true,
     "**/.tmp.drivedownload": true,
-    "**/.tmp.driveupload": true,
-    "**/*.zip": true,
-    "SkyOS-backup": true,
-    "SkyOS-old-git-meta": true
+    "**/.tmp.driveupload": true
   }
 }

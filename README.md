@@ -1,24 +1,69 @@
 # SkyOS Workspace
 
-Ein kleines Python-Projekt für einen lokalen Modellaufruf. Die Vorlage
-ai_studio_code.py hat dafür einen Prompt an Gemini gesendet. Dieses Projekt
-verwendet dasselbe Grundmuster mit einem lokalen Ollama-Server.
+Python-Projekt fuer lokale Modellaufrufe, die SkyOS-Kernbausteine und die
+Compose-Multiplatform-App. Alle Python-Kernmodule nutzen nur die
+Standardbibliothek.
+
+## Kernkomponenten
+
+| Komponente | Datei | Zweck |
+| --- | --- | --- |
+| Six-Verb-Orchestrator | `skyos/orchestrator.py` | Deterministische State Machine mit Human-Gate und Security-Gate |
+| WORM-Ledger | `skyos/worm_ledger.py` | Append-only Audit-Log mit SHA-256-Hash-Kette |
+| Dokument-Siegel | `skyos/seal.py` | Versiegelt die Wissensdatenbank (`data/L4_organized/seal.json`) |
+| Progress-Tracker | `progress_tracker.py` | SQLite mit 12 Aktionskarten (0-11) |
+| Security-Agent | `security_agent.py` | PII-Filter, Secrets-Erkennung, Kommando-Guard |
+| Rollen-Agenten | `skyos/agents.py` | Planer, Anwalt, Validierung, Support |
+| BOS/KRITIS-Container | `skyos/bos_container.py` | DIN 14505 / DIN 30722-1 Validierung |
+| 4-Stufen-Labor | `skyos/labor_prinzip.py` | Audits und Zertifikate (Score, SHA-256, optional Ed25519) |
+| MCP-Server/-Router | `mcp-server.py`, `mcp_router.py` | JSON-RPC-2.0 ueber stdio |
+| Agent-Bridge | `skyos_agent_bridge.py` | Self-Test des MCP-Handshakes |
+| HTTP-App | `app.py` | Status-, Progress-, WORM- und Seal-Endpunkte |
+| Wissensdatenbank | `docs/ALLGEMEINE_WISSENSDATENBANK_PASCAL.md` | Allgemeine Wissensdatenbank (38 Quellen) |
 
 ## In der IDE
 
-Öffne Dateien im Explorer. Änderungen werden in diesem Browser gespeichert.
-Mit „Importieren“ kannst du lokale Dateien oder einen Ordner aufnehmen.
-„ZIP exportieren“ lädt eine Kopie des aktiven Projekts herunter.
+Oeffne Dateien im Explorer. Aenderungen werden im Arbeitsbaum gespeichert.
+Mit Importieren kannst du lokale Dateien oder einen Ordner aufnehmen.
+Mit ZIP exportieren laedt eine Kopie des aktiven Projekts herunter.
 
-## Das Python-Beispiel starten
+## Python-Beispiel starten
 
-Starte Ollama und setze SKYOS_MODEL auf einen installierten Modellnamen.
-Optional setzt SKYOS_MODEL_URL die Basisadresse deines Servers.
+Starte Ollama und setze `SKYOS_MODEL` auf einen installierten Modellnamen.
+Optional setzt `SKYOS_MODEL_URL` die Basisadresse deines Servers.
 
 ```sh
 python src/main.py "Wie schreibe ich einen Unit-Test in Python?"
 python -m unittest discover -s tests
 ```
 
-Das Python-Beispiel ist unabhängig von der Chat-Seitenleiste der IDE.
-Konfiguriere die Verbindung für den Browser über das Zahnrad im Chat.
+## Tests und Pruefungen
+
+```sh
+python -m unittest discover -s tests
+python skyos_agent_bridge.py
+python scripts/verify_all.py
+pytest -q
+```
+
+## L4-Wissensbasis: WORM und Fortschritt
+
+```sh
+python progress_tracker.py summary
+python progress_tracker.py update 0 --percent 100 --note "Setup abgeschlossen"
+python security_agent.py scan --text "Kontakt test@example.com"
+python scripts/seal_docs.py --verify
+python app.py --host 127.0.0.1 --port 8080
+```
+
+Die L4-Dateien liegen unter `data/L4_organized/` (`worm_ledger.jsonl`,
+`seal.json`, `progress_tracker.db`). Die Hash-Kette ist append-only; das
+Siegel wird mit `python scripts/seal_docs.py` erneuert.
+
+## Deployment
+
+```sh
+docker compose -f docker-compose-v2.yml config
+docker build -f deploy/Dockerfile.distroless -t skyos-core:local .
+docker compose -f docker-compose-v2.yml run --rm checks
+```

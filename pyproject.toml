@@ -4,3 +4,21 @@ version = "0.1.0"
 description = "Standard-library utilities for the SkyOS repository"
 requires-python = ">=3.10"
 dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+    "src/tests",
+    "tools/python/tests",
+    "Wasserkocher-Benchmark/Wasserkocher-Benchmark/test_benchmark.py",
+]
+norecursedirs = [
+    "SkyOS-backup",
+    "SkyOS-old-git-meta",
+    ".git",
+    "node_modules",
+    "build",
+    ".gradle",
+    ".pytest_cache",
+    "__pycache__",
+]

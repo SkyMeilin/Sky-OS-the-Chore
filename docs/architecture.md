@@ -1,17 +1,30 @@
 # Architecture status
 
-## First baseline
+## Basis (implementiert)
 
-- `composeApp` contains the shared Compose UI and platform entry points.
-- Android, JVM desktop, and Kotlin/Wasm web targets are configured in one Gradle module.
-- The UI uses a compact one-column layout below 840 dp and a two-pane layout at wider sizes.
-- Node/npm and Python utilities use only built-in/runtime standard-library features.
+- `composeApp` enthaelt die gemeinsame Compose-UI und Plattform-Einstiegspunkte.
+- Android-, JVM-Desktop- und Kotlin/Wasm-Web-Targets sind in einem Gradle-Modul konfiguriert.
+- Die UI nutzt ein kompaktes Ein-Spalten-Layout unter 840 dp und ein Zwei-Spalten-Layout bei groesseren Breiten.
+- Node/npm- und Python-Werkzeuge nutzen ausschliesslich Standardbibliothek bzw. Laufzeit-Bordmittel.
 
-## Not implemented yet
+## SkyOS Core (Python, Standardbibliothek)
 
-- USB device discovery, ADB commands, or device control.
-- MCP server/router transport or ChatGPT connection.
-- Model discovery or communication with LM Studio/Ollama.
-- iOS support.
+- **Six-Verb-Orchestrator** (`skyos/orchestrator.py`): State Machine mit `SEARCH -> RESOLVE -> PREVIEW -> HUMAN-GATE -> EXECUTE -> VERIFY/RECOVER`, Human-Gate-Pflicht und Security-Gate.
+- **WORM-Ledger** (`skyos/worm_ledger.py`): append-only JSONL mit SHA-256-Hash-Kette, `verify_chain` erkennt Manipulation und geloeschte Eintraege.
+- **Dokument-Siegel** (`skyos/seal.py`, `scripts/seal_docs.py`): versiegelt die Wissensdatenbank und prueft `data/L4_organized/seal.json`.
+- **Progress-Tracker** (`progress_tracker.py`): SQLite-Datenbank mit 12 Aktionskarten (0-11) inklusive Historie.
+- **Security-Agent** (`security_agent.py`): PII-Filterung, Secrets-Erkennung, Kommando-Guard.
+- **Rollen-Agenten** (`skyos/agents.py`): Planer-, Anwalts-, Validierungs- und Support-Agent.
+- **BOS/KRITIS-Container** (`skyos/bos_container.py`): Validierung nach DIN 14505 / DIN 30722-1 inkl. `complianceLog`.
+- **4-Stufen-Laborprinzip** (`skyos/labor_prinzip.py`): Dokumenten-Agent, Analyst, Gutachter-Agent, Ombudsstelle; Zertifikate mit SHA-256 und optionaler Ed25519-Signatur.
+- **MCP-Server/-Router** (`mcp-server.py`, `mcp_router.py`, `mcp_server.py`): JSON-RPC ueber stdio; Self-Test ueber `skyos_agent_bridge.py`.
+- **HTTP-App** (`app.py`): Endpunkte fuer Status, Komponenten, Fortschritt, WORM-Verifikation, Ledger-Eintraege und Siegel-Pruefung.
+- **Deployment** (`deploy/Dockerfile.distroless`, `docker-compose-v2.yml`): Distroless Debian 12, non-root (UID 65532), read-only Root-Filesystem.
 
-These are intentionally left out until each integration's behavior, permissions, and existing local components can be verified.
+## Noch offen
+
+- iOS-Unterstuetzung.
+- USB-/ADB-Geraeteerkennung und -Steuerung.
+- Externe Modell-Gateways (LM Studio/Ollama) im Livebetrieb: `src/model_client.py` ist vorhanden, die Erreichbarkeit haengt von der lokalen `.env` ab.
+
+Diese Punkte bleiben bewusst aussen vor, bis Verhalten, Berechtigungen und lokale Komponenten verifiziert sind.

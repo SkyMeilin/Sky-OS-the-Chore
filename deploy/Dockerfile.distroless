@@ -1,0 +1,25 @@
+# SkyOS Core Runtime - Distroless Debian 12 (non-root, read-only)
+# Build: docker build -f deploy/Dockerfile.distroless -t skyos-core:local .
+# CI:    build step prueft dieses Dockerfile, wenn vorhanden.
+
+FROM python:3.12-slim AS builder
+
+WORKDIR /build
+COPY . /build
+RUN python -m compileall -q app.py progress_tracker.py security_agent.py skyos_agent_bridge.py skyos
+
+FROM gcr.io/distroless/python3-debian12:nonroot
+
+WORKDIR /app
+COPY --from=builder /build /app
+
+ENV PYTHONPATH=/app \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    SKYOS_HOST=0.0.0.0 \
+    BACKEND_PORT=8080
+
+EXPOSE 8080
+USER 65532:65532
+
+ENTRYPOINT ["/usr/bin/python3", "/app/app.py", "--host", "0.0.0.0", "--port", "8080"]

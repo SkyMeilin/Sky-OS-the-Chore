@@ -32,6 +32,12 @@ local.properties
 *.log
 logs/
 
+# --- L4-Wissensbasis: Ledger, Siegel und Fortschritt sind versioniert ---
+!data/L4_organized/
+!data/L4_organized/progress_tracker.db
+!data/L4_organized/worm_ledger.jsonl
+!data/L4_organized/seal.json
+
 # --- Installer & Binär-Payloads (gehören nicht ins Repo) ---
 *.exe
 *.msi

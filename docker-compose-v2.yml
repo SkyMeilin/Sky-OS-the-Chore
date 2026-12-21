@@ -1,0 +1,27 @@
+# SkyOS Compose V2 (ohne obsolete version-Zeile)
+# App laeuft im Distroless-Container (non-root, read-only).
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.distroless
+    image: skyos-core:local
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+
+  checks:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: skyos-checks:latest
+    working_dir: /skyos
+    command:
+      - bash
+      - -c
+      - python3 -m unittest discover -s tests && python3 skyos_agent_bridge.py && python3 -m unittest discover -s tools/python/tests && node tools/node/check-project.mjs

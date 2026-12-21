@@ -20,5 +20,27 @@
     "gradle": true,
     "docker": true,
     "dockerCompose": true
+  },
+  "components": {
+    "orchestrator": "skyos/orchestrator.py",
+    "wormLedger": "skyos/worm_ledger.py",
+    "seal": "skyos/seal.py",
+    "bosContainerPlanner": "skyos/bos_container.py",
+    "fourStageLab": "skyos/labor_prinzip.py",
+    "agents": "skyos/agents.py",
+    "securityAgent": "security_agent.py",
+    "progressTracker": "progress_tracker.py",
+    "agentBridge": "skyos_agent_bridge.py",
+    "httpApp": "app.py",
+    "mcpServer": "mcp-server.py",
+    "mcpRouter": "mcp_router.py",
+    "knowledgeBase": "docs/ALLGEMEINE_WISSENSDATENBANK_PASCAL.md"
+  },
+  "dataLevels": {
+    "l4": {
+      "ledger": "data/L4_organized/worm_ledger.jsonl",
+      "seal": "data/L4_organized/seal.json",
+      "progress": "data/L4_organized/progress_tracker.db"
+    }
   }
 }

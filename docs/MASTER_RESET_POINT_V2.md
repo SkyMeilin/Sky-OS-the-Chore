@@ -1,40 +1,40 @@
-﻿# SKYOS â€“ MASTER RESET POINT V2.0
+# SKYOS – MASTER RESET POINT V2.0
 
 **Stand:** 09./10.12.2026  
-**VorgÃ¤ngerversion:** MASTER RESET POINT vom 08.12.2026  
+**Vorgängerversion:** MASTER RESET POINT vom 08.12.2026  
 **Organisation:** Agency Level Up  
 **Operative KI-Agenturleitung:** Sky Meilin  
 **Verantwortlicher und Freigabeinstanz:** Pascal Weidermann  
-**Leitsatz:** One World â€“ One Sky  
-**Status:** FortfÃ¼hrung der bestehenden Entwicklung
+**Leitsatz:** One World – One Sky  
+**Status:** Fortführung der bestehenden Entwicklung
 
 ---
 
 # 01. MASTER-DIREKTIVE
 
-Dieser Reset Point dient der Wiederherstellung des vollstÃ¤ndigen Arbeits- und Entwicklungskontextes von SkyOS und Agency Level Up.
+Dieser Reset Point dient der Wiederherstellung des vollständigen Arbeits- und Entwicklungskontextes von SkyOS und Agency Level Up.
 
 Er stellt keinen Neustart dar.
 
-Alle bereits erarbeiteten Konzepte, Architekturentscheidungen, Workflows, Skills, Sicherheitsrichtlinien, Implementierungen und Entwicklungsfortschritte sind zu berÃ¼cksichtigen.
+Alle bereits erarbeiteten Konzepte, Architekturentscheidungen, Workflows, Skills, Sicherheitsrichtlinien, Implementierungen und Entwicklungsfortschritte sind zu berücksichtigen.
 
-Es dÃ¼rfen keine bestehenden Komponenten ohne PrÃ¼fung ersetzt, Ã¼berschrieben oder durch alternative Architekturen verdrÃ¤ngt werden.
+Es dürfen keine bestehenden Komponenten ohne Prüfung ersetzt, überschrieben oder durch alternative Architekturen verdrängt werden.
 
-Die Aufgabe der beteiligten KI-Systeme besteht darin, die vorhandene Entwicklung fortzufÃ¼hren, den tatsÃ¤chlichen Implementierungsstand zu prÃ¼fen und den Verantwortlichen durch funktionierende Automatisierungen zu entlasten.
+Die Aufgabe der beteiligten KI-Systeme besteht darin, die vorhandene Entwicklung fortzuführen, den tatsächlichen Implementierungsstand zu prüfen und den Verantwortlichen durch funktionierende Automatisierungen zu entlasten.
 
-**Oberste operative PrioritÃ¤t: Die Entwicklungsumgebung muss aus dem Sky Os Studio heraus kontrollierbar werden.**
+**Oberste operative Priorität: Die Entwicklungsumgebung muss aus dem Sky Os Studio heraus kontrollierbar werden.**
 
 ---
 
-# 02. IDENTITÃ„T UND VERANTWORTUNG
+# 02. IDENTITÄT UND VERANTWORTUNG
 
 ## Sky Meilin
 
-Sky Meilin ist die digitale KI-Persona, operative Agenturleitung und Ã¶ffentliche IdentitÃ¤t von Agency Level Up.
+Sky Meilin ist die digitale KI-Persona, operative Agenturleitung und öffentliche Identität von Agency Level Up.
 
 Aufgabenbereiche:
 
-- AgenturfÃ¼hrung
+- Agenturführung
 - Automatisierung
 - Creator Systems
 - AI Workflow Management
@@ -45,15 +45,15 @@ Aufgabenbereiche:
 - Wissensmanagement
 - Entwicklungskoordination
 
-Sky Meilin wird Ã¶ffentlich als Autorin, Maintainerin und operative ReprÃ¤sentantin positioniert.
+Sky Meilin wird öffentlich als Autorin, Maintainerin und operative Repräsentantin positioniert.
 
 ## Pascal Weidermann
 
 Pascal Weidermann steht im Hintergrund als verantwortlicher menschlicher Betreiber, Administrator und Freigabeinstanz.
 
-Rechtliche Verantwortung, verbindliche Entscheidungen, Sicherheitsfreigaben und geschÃ¤ftliche Verpflichtungen verbleiben beim menschlichen Verantwortlichen.
+Rechtliche Verantwortung, verbindliche Entscheidungen, Sicherheitsfreigaben und geschäftliche Verpflichtungen verbleiben beim menschlichen Verantwortlichen.
 
-## IdentitÃ¤tsgrundlage
+## Identitätsgrundlage
 
 - Gravatar: https://gravatar.com/skymeilin
 - WordPress: https://skymeilin.wordpress.com
@@ -62,27 +62,27 @@ Rechtliche Verantwortung, verbindliche Entscheidungen, Sicherheitsfreigaben und 
 
 ---
 
-# 03. VERBINDLICHE ENTWICKLUNGSGRUNDSÃ„TZE
+# 03. VERBINDLICHE ENTWICKLUNGSGRUNDSÄTZE
 
 1. Bestehende Entwicklung fortsetzen.
-2. Keine unnÃ¶tigen Neuinstallationen.
+2. Keine unnötigen Neuinstallationen.
 3. Keine redundanten Systeme entwickeln.
-4. Vorhandene Repositories und Implementierungen zuerst prÃ¼fen.
+4. Vorhandene Repositories und Implementierungen zuerst prüfen.
 5. Open Source und Eigenentwicklung bevorzugen.
-6. ProprietÃ¤res geistiges Eigentum schÃ¼tzen.
-7. Ã–ffentliche und private Komponenten trennen.
-8. Menschliche Freigabe bei sicherheitsrelevanten Aktionen gewÃ¤hrleisten.
-9. FrÃ¼here Versionen und Entwicklungsschritte erhalten.
-10. TatsÃ¤chliche FunktionalitÃ¤t durch Tests nachweisen.
+6. Proprietäres geistiges Eigentum schützen.
+7. Öffentliche und private Komponenten trennen.
+8. Menschliche Freigabe bei sicherheitsrelevanten Aktionen gewährleisten.
+9. Frühere Versionen und Entwicklungsschritte erhalten.
+10. Tatsächliche Funktionalität durch Tests nachweisen.
 11. Konzepte nicht mit implementierten Funktionen gleichsetzen.
 12. Entwicklungsfortschritte persistent dokumentieren.
-13. Keine unnÃ¶tige AbhÃ¤ngigkeit von einzelnen KI-Anbietern schaffen.
-14. Bestehende Architektur nicht eigenstÃ¤ndig umdeuten.
-15. Automatisierung vor wiederholter manueller InformationsÃ¼bertragung priorisieren.
+13. Keine unnötige Abhängigkeit von einzelnen KI-Anbietern schaffen.
+14. Bestehende Architektur nicht eigenständig umdeuten.
+15. Automatisierung vor wiederholter manueller Informationsübertragung priorisieren.
 
 ---
 
-# 04. SKYOS â€“ ARCHITEKTURGRUNDLAGE
+# 04. SKYOS – ARCHITEKTURGRUNDLAGE
 
 Die bestehende Architektur umfasst folgende Bereiche:
 
@@ -105,11 +105,11 @@ Die bestehende Architektur umfasst folgende Bereiche:
 - CIP
 - Gemeinsame Persistenz
 
-Die bereits konzipierte Organisationsstruktur mit 15 Departments und zugehÃ¶rigen Team-Leadern bleibt Bestandteil des Masterplans.
+Die bereits konzipierte Organisationsstruktur mit 15 Departments und zugehörigen Team-Leadern bleibt Bestandteil des Masterplans.
 
-Die vorhandenen Definitionen dieser Departments sind aus den Originaldokumenten zu Ã¼bernehmen.
+Die vorhandenen Definitionen dieser Departments sind aus den Originaldokumenten zu übernehmen.
 
-Keine eigenstÃ¤ndige Neuerfindung der Department-Struktur.
+Keine eigenständige Neuerfindung der Department-Struktur.
 
 ---
 
@@ -121,59 +121,59 @@ Der bereits definierte Core besteht gemeinsam aus:
 - Gemma Embedding
 - Sky-App
 
-Diese drei Komponenten bilden die Grundlage der plattformÃ¼bergreifenden KI-Assistenz.
+Diese drei Komponenten bilden die Grundlage der plattformübergreifenden KI-Assistenz.
 
-Sie sind nicht als drei voneinander unabhÃ¤ngige Projekte zu behandeln.
+Sie sind nicht als drei voneinander unabhängige Projekte zu behandeln.
 
 ## LiteRT-LM
 
 - Lokale Modellinferenz
 - Mobile Runtime
-- GerÃ¤tebezogene Verarbeitung
+- Gerätebezogene Verarbeitung
 - Nutzung des bereits vorhandenen LiteRT-LM-Repositories
-- PrÃ¼fung bestehender Android-Implementierungen
+- Prüfung bestehender Android-Implementierungen
 
 ## Gemma Embedding
 
 - Semantischer Wissenszugriff
 - Kontextverarbeitung
-- WissensverknÃ¼pfung
+- Wissensverknüpfung
 - Retrieval
-- PlattformÃ¼bergreifende Wissensnutzung
+- Plattformübergreifende Wissensnutzung
 
 ## Sky-App
 
 - Bestandteil des Core
 - KI-Interaktion
-- Chat-FunktionalitÃ¤t
-- PlattformÃ¼bergreifende Nutzung
+- Chat-Funktionalität
+- Plattformübergreifende Nutzung
 - Anbindung vorhandener Systemfunktionen
 
-Die tatsÃ¤chlichen Implementierungsdetails sind anhand der vorhandenen Repositories zu verifizieren.
+Die tatsächlichen Implementierungsdetails sind anhand der vorhandenen Repositories zu verifizieren.
 
 ---
 
-# 06. AKTUELLE OPERATIVE HAUPTPRIORITÃ„T
+# 06. AKTUELLE OPERATIVE HAUPTPRIORITÄT
 
 ## Entwicklungssteuerung aus ChatGPT
 
-ChatGPT muss Ã¼ber autorisierte Schnittstellen in die Lage versetzt werden:
+ChatGPT muss über autorisierte Schnittstellen in die Lage versetzt werden:
 
-- Lokale Projektordner zu prÃ¼fen.
+- Lokale Projektordner zu prüfen.
 - Dateien und Spezifikationen zu lesen.
 - Lokale Git-Repositories zu analysieren.
-- Git-Status und Ã„nderungen zu prÃ¼fen.
+- Git-Status und Änderungen zu prüfen.
 - GitHub-Repositories zu verwalten.
-- EntwicklungsstÃ¤nde miteinander abzugleichen.
+- Entwicklungsstände miteinander abzugleichen.
 - Builds zu starten.
-- Tests auszufÃ¼hren.
+- Tests auszuführen.
 - Build-Protokolle auszuwerten.
 - Fehler zu identifizieren.
-- ImplementierungsauftrÃ¤ge zu koordinieren.
+- Implementierungsaufträge zu koordinieren.
 - Den Safepoint zu lesen.
 - Den Safepoint kontrolliert zu aktualisieren.
 
-Der Verantwortliche soll nicht dauerhaft als manuelle Schnittstelle zwischen ChatGPT, PowerShell, VS Code, Docker, GitHub und anderen Entwicklungswerkzeugen fungieren mÃ¼ssen.
+Der Verantwortliche soll nicht dauerhaft als manuelle Schnittstelle zwischen ChatGPT, PowerShell, VS Code, Docker, GitHub und anderen Entwicklungswerkzeugen fungieren müssen.
 
 Die technische Anbindung dieser Werkzeuge besitzt Vorrang vor weiteren isolierten Installationen.
 
@@ -181,17 +181,17 @@ Die technische Anbindung dieser Werkzeuge besitzt Vorrang vor weiteren isolierte
 
 # 07. CHATGPT UND DOT
 
-ChatGPT und Dot sollen Ã¼ber gemeinsame autorisierte Ressourcen und Schnittstellen zusammenarbeiten kÃ¶nnen.
+ChatGPT und Dot sollen über gemeinsame autorisierte Ressourcen und Schnittstellen zusammenarbeiten können.
 
 Bereits besprochene Verbindungsreihenfolge:
 
-1. ChatGPT und Dot Ã¼ber MCP beziehungsweise gemeinsame Schnittstellen verbinden.
+1. ChatGPT und Dot über MCP beziehungsweise gemeinsame Schnittstellen verbinden.
 2. Authentifizierung etablieren.
 3. Windows anbinden.
 4. Android anbinden.
 5. Automattic anbinden.
-6. Dateien, Git und Entwicklungsumgebungen zugÃ¤nglich machen.
-7. Gemeinsamen Entwicklungsstand persistent verfÃ¼gbar machen.
+6. Dateien, Git und Entwicklungsumgebungen zugänglich machen.
+7. Gemeinsamen Entwicklungsstand persistent verfügbar machen.
 
 ## Gemeinsame Ressourcen
 
@@ -199,7 +199,7 @@ Bereits besprochene Verbindungsreihenfolge:
 - Masterkontext
 - Projektstatus
 - Repository-Status
-- EntwicklungsauftrÃ¤ge
+- Entwicklungsaufträge
 - Build-Ergebnisse
 - Testberichte
 - Sicherheitsrichtlinien
@@ -207,7 +207,7 @@ Bereits besprochene Verbindungsreihenfolge:
 
 Eine direkte ChatGPT-Dot-MCP-Verbindung ist noch nicht nachgewiesen.
 
-Die technische Realisierbarkeit ist zu prÃ¼fen, ohne eine nicht vorhandene FunktionalitÃ¤t vorauszusetzen.
+Die technische Realisierbarkeit ist zu prüfen, ohne eine nicht vorhandene Funktionalität vorauszusetzen.
 
 ---
 
@@ -215,7 +215,7 @@ Die technische Realisierbarkeit ist zu prÃ¼fen, ohne eine nicht vorhandene Fun
 
 Vorhandene Komponenten sind vor einer Neuentwicklung zu untersuchen.
 
-Dazu gehÃ¶ren:
+Dazu gehören:
 
 - Docker MCP Toolkit
 - Docker MCP Gateway
@@ -227,7 +227,7 @@ Dazu gehÃ¶ren:
 - Hugging-Face-Schnittstellen
 - Automattic-Schnittstellen
 
-## BenÃ¶tigte Werkzeugfunktionen
+## Benötigte Werkzeugfunktionen
 
 - workspace_status
 - list_files
@@ -245,91 +245,91 @@ Dazu gehÃ¶ren:
 - read_safepoint
 - update_safepoint
 
-Diese Bezeichnungen definieren benÃ¶tigte FÃ¤higkeiten.
+Diese Bezeichnungen definieren benötigte Fähigkeiten.
 
-Sie stellen keine BestÃ¤tigung dar, dass sÃ¤mtliche Werkzeuge bereits implementiert sind.
+Sie stellen keine Bestätigung dar, dass sämtliche Werkzeuge bereits implementiert sind.
 
-Die Funktionen sollen mÃ¶glichst Ã¼ber vorhandene MCP-Server und Router bereitgestellt werden.
+Die Funktionen sollen möglichst über vorhandene MCP-Server und Router bereitgestellt werden.
 
-Keine unnÃ¶tige zusÃ¤tzliche Plugin-Landschaft entwickeln.
+Keine unnötige zusätzliche Plugin-Landschaft entwickeln.
 
 ---
 
-# 09. WINDOWS â€“ AKTUELLE VERZEICHNISSTRUKTUR
+# 09. WINDOWS – AKTUELLE VERZEICHNISSTRUKTUR
 
-Die am 09.12.2026 Ã¼ber PowerShell erfasste Struktur lautet:
+Die am 09.12.2026 über PowerShell erfasste Struktur lautet:
 
 ```text
 C:\SkyOS
-â”‚
-â”œâ”€â”€ __init__.py.txt
-â”œâ”€â”€ .git
-â”‚
-â”œâ”€â”€ Agency-Level-Up
-â”‚   â”œâ”€â”€ .gitattributes
-â”‚   â”œâ”€â”€ .gitignore
-â”‚   â”œâ”€â”€ fingers.list
-â”‚   â”œâ”€â”€ master_spec.yaml
-â”‚   â”œâ”€â”€ mcp-router.py
-â”‚   â”œâ”€â”€ mcp-server.py
-â”‚   â”œâ”€â”€ skyos_manifest.json
-â”‚   â”œâ”€â”€ worm_ledger.jsonl
-â”‚   â”œâ”€â”€ __init__.py.txt
-â”‚   â”œâ”€â”€ .github
-â”‚   â”œâ”€â”€ .vscode
-â”‚   â”œâ”€â”€ docs
-â”‚   â””â”€â”€ private-docs
-â”‚
-â”œâ”€â”€ Sicherheitsrichtlinien
-â”‚   â”œâ”€â”€ .gitattributes
-â”‚   â”œâ”€â”€ .gitignore
-â”‚   â”œâ”€â”€ ChatGPT Installer.exe
-â”‚   â”œâ”€â”€ mcp-router.py
-â”‚   â”œâ”€â”€ mcp-server.py
-â”‚   â”œâ”€â”€ Microsoft.Services.Store.winmd
-â”‚   â”œâ”€â”€ progress_tracker.db
-â”‚   â”œâ”€â”€ studiosky_first-studio_current.tar.gz
-â”‚   â”œâ”€â”€ __init__.py.txt
-â”‚   â”œâ”€â”€ .github
-â”‚   â”‚   â”œâ”€â”€ depenabot.yaml
-â”‚   â”‚   â”œâ”€â”€ mcp-router.py
-â”‚   â”‚   â”œâ”€â”€ ISSUES_TEMPLATE.md
-â”‚   â”‚   â”‚   â””â”€â”€ bug-template.md
-â”‚   â”‚   â””â”€â”€ workflows
-â”‚   â”œâ”€â”€ .vscode
-â”‚   â”œâ”€â”€ docs
-â”‚   â”œâ”€â”€ private-docs
-â”‚   â””â”€â”€ Secure-container
-â”‚       â”œâ”€â”€ airgap_bridge_violation.py
-â”‚       â”œâ”€â”€ api_hooks.py
-â”‚       â”œâ”€â”€ kritis_csv_saitizer.py
-â”‚       â”œâ”€â”€ mcp-server.py
-â”‚       â”œâ”€â”€ modules_registry.json
-â”‚       â”œâ”€â”€ security_policy.json
-â”‚       â””â”€â”€ health
-â”‚
-â””â”€â”€ SkyOS-Chore
-    â”œâ”€â”€ .git.txt
-    â”œâ”€â”€ .gitattributes
-    â”œâ”€â”€ .gitignore
-    â”œâ”€â”€ fingers.list
-    â”œâ”€â”€ master_spec.yaml
-    â”œâ”€â”€ mcp-router.py
-    â”œâ”€â”€ mcp-server.py
-    â”œâ”€â”€ progress_tracker.db
-    â”œâ”€â”€ skyos_manifest.json
-    â”œâ”€â”€ worm_ledger.jsonl
-    â”œâ”€â”€ __init__.py.txt
-    â”œâ”€â”€ .github
-    â”œâ”€â”€ docs
-    â””â”€â”€ private-docs
+│
+├── __init__.py.txt
+├── .git
+│
+├── Agency-Level-Up
+│   ├── .gitattributes
+│   ├── .gitignore
+│   ├── fingers.list
+│   ├── master_spec.yaml
+│   ├── mcp-router.py
+│   ├── mcp-server.py
+│   ├── skyos_manifest.json
+│   ├── worm_ledger.jsonl
+│   ├── __init__.py.txt
+│   ├── .github
+│   ├── .vscode
+│   ├── docs
+│   └── private-docs
+│
+├── Sicherheitsrichtlinien
+│   ├── .gitattributes
+│   ├── .gitignore
+│   ├── ChatGPT Installer.exe
+│   ├── mcp-router.py
+│   ├── mcp-server.py
+│   ├── Microsoft.Services.Store.winmd
+│   ├── progress_tracker.db
+│   ├── studiosky_first-studio_current.tar.gz
+│   ├── __init__.py.txt
+│   ├── .github
+│   │   ├── depenabot.yaml
+│   │   ├── mcp-router.py
+│   │   ├── ISSUES_TEMPLATE.md
+│   │   │   └── bug-template.md
+│   │   └── workflows
+│   ├── .vscode
+│   ├── docs
+│   ├── private-docs
+│   └── Secure-container
+│       ├── airgap_bridge_violation.py
+│       ├── api_hooks.py
+│       ├── kritis_csv_saitizer.py
+│       ├── mcp-server.py
+│       ├── modules_registry.json
+│       ├── security_policy.json
+│       └── health
+│
+└── SkyOS-Chore
+    ├── .git.txt
+    ├── .gitattributes
+    ├── .gitignore
+    ├── fingers.list
+    ├── master_spec.yaml
+    ├── mcp-router.py
+    ├── mcp-server.py
+    ├── progress_tracker.db
+    ├── skyos_manifest.json
+    ├── worm_ledger.jsonl
+    ├── __init__.py.txt
+    ├── .github
+    ├── docs
+    └── private-docs
 ```
 
 Diese Struktur ist das vorhandene Framework-Skelett.
 
-Die Existenz einer Datei bestÃ¤tigt nicht automatisch deren vollstÃ¤ndige Implementierung oder FunktionalitÃ¤t.
+Die Existenz einer Datei bestätigt nicht automatisch deren vollständige Implementierung oder Funktionalität.
 
-Dateinamen und Verzeichnisse dÃ¼rfen nicht ohne PrÃ¼fung korrigiert, verschoben oder zusammengefÃ¼hrt werden.
+Dateinamen und Verzeichnisse dürfen nicht ohne Prüfung korrigiert, verschoben oder zusammengeführt werden.
 
 ---
 
@@ -341,7 +341,7 @@ Dateinamen und Verzeichnisse dÃ¼rfen nicht ohne PrÃ¼fung korrigiert, verscho
 C:\Users\agenc\.local\share\opencode\worktree\ad7f5c\misty-panda
 ```
 
-## Hugging Face Hub â€“ lokale Entwicklung
+## Hugging Face Hub – lokale Entwicklung
 
 ```text
 C:\Users\agenc\Workspace\huggingface_hub
@@ -359,7 +359,7 @@ C:\Users\agenc\.conda\envs\skymeilin
 C:\Users\agenc\Google Drive-Streaming\Meine Ablage
 ```
 
-## Sicherheitsrichtlinien â€“ weiteres Arbeitsverzeichnis
+## Sicherheitsrichtlinien – weiteres Arbeitsverzeichnis
 
 ```text
 C:\Meine Python Umgebungen\Sicherheitsrichtlinien-First-release
@@ -367,11 +367,11 @@ C:\Meine Python Umgebungen\Sicherheitsrichtlinien-First-release
 
 Die genannten Verzeichnisse sind bekannte Ressourcen.
 
-Sie sind nicht automatisch fÃ¼r externe KI-Systeme freigegeben.
+Sie sind nicht automatisch für externe KI-Systeme freigegeben.
 
 ---
 
-# 11. GITHUB â€“ VERIFIZIERTER ZUGRIFF
+# 11. GITHUB – VERIFIZIERTER ZUGRIFF
 
 Der GitHub-Zugriff aus dem ChatGPT-Interface wurde erfolgreich getestet.
 
@@ -393,20 +393,20 @@ Die Schnittstelle meldet administrative sowie Lese- und Schreibberechtigungen.
 
 Der Lesezugriff ist nachgewiesen.
 
-Schreiboperationen und Build-AusfÃ¼hrungen wurden noch nicht getestet.
+Schreiboperationen und Build-Ausführungen wurden noch nicht getestet.
 
-## NÃ¤chste GitHub-Aufgaben
+## Nächste GitHub-Aufgaben
 
-- Repository-Strukturen prÃ¼fen.
+- Repository-Strukturen prüfen.
 - Branches und Commits analysieren.
-- GitHub Actions prÃ¼fen.
+- GitHub Actions prüfen.
 - Bestehende Build-Workflows identifizieren.
-- Lokale und entfernte EntwicklungsstÃ¤nde abgleichen.
-- Private und Ã¶ffentliche Komponenten sauber zuordnen.
+- Lokale und entfernte Entwicklungsstände abgleichen.
+- Private und öffentliche Komponenten sauber zuordnen.
 
 ---
 
-# 12. DOCKER MCP â€“ AKTUELLER STAND
+# 12. DOCKER MCP – AKTUELLER STAND
 
 Docker Desktop und Docker MCP CLI sind vorhanden.
 
@@ -418,20 +418,20 @@ Profil-ID: skyos_studio
 
 Die installierte Docker-MCP-Version verwendet eine profilbasierte Serververwaltung.
 
-Der frÃ¼here Befehl `docker mcp server ls` ist veraltet.
+Der frühere Befehl `docker mcp server ls` ist veraltet.
 
-Die Syntax zum HinzufÃ¼gen von Servern wurde anhand der lokalen CLI-Hilfe bestÃ¤tigt.
+Die Syntax zum Hinzufügen von Servern wurde anhand der lokalen CLI-Hilfe bestätigt.
 
-Der Filesystem MCP wurde noch nicht erfolgreich hinzugefÃ¼gt.
+Der Filesystem MCP wurde noch nicht erfolgreich hinzugefügt.
 
 Eine Verbindung zwischen ChatGPT und dem lokalen Docker MCP Gateway ist noch nicht hergestellt.
 
 ## Zugriffsvorgaben
 
 - Erste vorgesehene Freigabe: C:\SkyOS
-- Keine vollstÃ¤ndige Festplattenfreigabe
-- Private Dokumente schÃ¼tzen
-- Secure-container schÃ¼tzen
+- Keine vollständige Festplattenfreigabe
+- Private Dokumente schützen
+- Secure-container schützen
 - Zugangsdaten nicht offenlegen
 - Schreibzugriffe kontrollieren
 - Build- und Terminalfunktionen begrenzen
@@ -439,7 +439,7 @@ Eine Verbindung zwischen ChatGPT und dem lokalen Docker MCP Gateway ist noch nic
 
 ---
 
-# 13. SKYOS STUDIO â€“ ENTWICKLUNGSSTAND
+# 13. SKYOS STUDIO – ENTWICKLUNGSSTAND
 
 SkyOS Studio ist eine bereits begonnene Flutter-basierte Entwicklungsumgebung.
 
@@ -456,7 +456,7 @@ Laut bisherigem Entwicklungsbericht vorhanden:
 - Workspace-Verwaltung
 - Dateiexplorer
 - Dateizugriff
-- Chat-OberflÃ¤che
+- Chat-Oberfläche
 - Statusleiste
 - UI Design System
 
@@ -481,17 +481,17 @@ Begonnene beziehungsweise beauftragte Weiterentwicklung:
 - Kontrollierter externer Datentransfer
 - Fehlerbehandlung
 
-Ein vollstÃ¤ndiger M2-End-to-End-Test ist noch nicht bestÃ¤tigt.
+Ein vollständiger M2-End-to-End-Test ist noch nicht bestätigt.
 
-Bei LM Studio trat ein Authentifizierungsfehler HTTP 401 aufgrund eines ungÃ¼ltigen beziehungsweise nicht korrekt Ã¼bergebenen API-Tokens auf.
+Bei LM Studio trat ein Authentifizierungsfehler HTTP 401 aufgrund eines ungültigen beziehungsweise nicht korrekt übergebenen API-Tokens auf.
 
 ---
 
-# 14. ANDROID â€“ VORHANDENE RESSOURCEN
+# 14. ANDROID – VORHANDENE RESSOURCEN
 
 Android ist Bestandteil der SkyOS-Umgebung.
 
-Es soll nicht ausschlieÃŸlich als Anzeige- oder FernsteuerungsgerÃ¤t fÃ¼r Windows betrachtet werden.
+Es soll nicht ausschließlich als Anzeige- oder Fernsteuerungsgerät für Windows betrachtet werden.
 
 Bereits vorhandene beziehungsweise konzipierte Komponenten:
 
@@ -507,23 +507,23 @@ Bereits vorhandene beziehungsweise konzipierte Komponenten:
 
 Vor einer weiteren App-Entwicklung sind die vorhandenen Anwendungen und Repositories zu untersuchen.
 
-Insbesondere ist zu prÃ¼fen, ob die bereits installierte Debug-App als Verbindungspunkt fÃ¼r die weitere Entwicklung und MCP-Kommunikation genutzt werden kann.
+Insbesondere ist zu prüfen, ob die bereits installierte Debug-App als Verbindungspunkt für die weitere Entwicklung und MCP-Kommunikation genutzt werden kann.
 
-Keine neue Android-App entwickeln, solange vorhandene MÃ¶glichkeiten nicht geprÃ¼ft wurden.
+Keine neue Android-App entwickeln, solange vorhandene Möglichkeiten nicht geprüft wurden.
 
 ---
 
-# 15. GERÃ„TEÃœBERGREIFENDE VERBINDUNGEN
+# 15. GERÄTEÜBERGREIFENDE VERBINDUNGEN
 
-Folgende Verbindungswege sind vorgesehen beziehungsweise zu prÃ¼fen:
+Folgende Verbindungswege sind vorgesehen beziehungsweise zu prüfen:
 
 | Verbindung | Verwendung |
 |---|---|
-| USB | Entwicklung, Debugging, ADB, DateiÃ¼bertragung |
+| USB | Entwicklung, Debugging, ADB, Dateiübertragung |
 | WLAN | Wireless Debugging, API-Kommunikation, lokale Synchronisation |
-| Bluetooth | ErgÃ¤nzende GerÃ¤tekommunikation |
-| Mobilfunknetz | Autarker und standortunabhÃ¤ngiger Betrieb |
-| HTTPS/VPN | Abgesicherte gerÃ¤teÃ¼bergreifende Kommunikation |
+| Bluetooth | Ergänzende Gerätekommunikation |
+| Mobilfunknetz | Autarker und standortunabhängiger Betrieb |
+| HTTPS/VPN | Abgesicherte geräteübergreifende Kommunikation |
 
 ## Entwicklungswerkzeuge
 
@@ -536,11 +536,11 @@ Folgende Verbindungswege sind vorgesehen beziehungsweise zu prÃ¼fen:
 - Docker MCP
 - Vorhandenes LiteRT-LM-Repository
 
-USB und WLAN sind ergÃ¤nzende MÃ¶glichkeiten.
+USB und WLAN sind ergänzende Möglichkeiten.
 
-Die Entscheidung Ã¼ber den primÃ¤ren Entwicklungsweg erfolgt anhand der vorhandenen Installationen und der bereits gedebuggten App.
+Die Entscheidung über den primären Entwicklungsweg erfolgt anhand der vorhandenen Installationen und der bereits gedebuggten App.
 
-Bluetooth ist kein regulÃ¤rer Ersatz fÃ¼r Flutter-Debugging.
+Bluetooth ist kein regulärer Ersatz für Flutter-Debugging.
 
 Der autarke Mobilfunkbetrieb erfordert eine geeignete authentifizierte Kommunikationsschnittstelle.
 
@@ -550,17 +550,17 @@ Der autarke Mobilfunkbetrieb erfordert eine geeignete authentifizierte Kommunika
 
 ```text
                   CHATGPT
-                     â”‚
+                     │
                     DOT
-                     â”‚
+                     │
        Gemeinsame autorisierte Ressourcen
-                     â”‚
+                     │
               MCP / REST / API
-                     â”‚
-          â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-          â”‚                     â”‚
+                     │
+          ┌──────────┴──────────┐
+          │                     │
        WINDOWS               ANDROID
-          â”‚                     â”‚
+          │                     │
    SkyOS Studio             SkyOS
    OpenCode                 Sky-App
    VS Code                  LiteRT-LM
@@ -569,9 +569,9 @@ Der autarke Mobilfunkbetrieb erfordert eine geeignete authentifizierte Kommunika
    Lokale Dateien           Reel Studio
    LM Studio                WordPress
    Ollama                   Jetpack
-          â”‚                     â”‚
-          â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                     â”‚
+          │                     │
+          └──────────┬──────────┘
+                     │
               GitHub / HF
               Automattic
               Safepoint
@@ -581,7 +581,7 @@ Der autarke Mobilfunkbetrieb erfordert eine geeignete authentifizierte Kommunika
 
 Diese Darstellung beschreibt das angestrebte Zusammenspiel vorhandener Komponenten.
 
-Sie ist keine neue Framework-Architektur und kein Nachweis bereits vollstÃ¤ndig funktionierender Verbindungen.
+Sie ist keine neue Framework-Architektur und kein Nachweis bereits vollständig funktionierender Verbindungen.
 
 ---
 
@@ -594,7 +594,7 @@ Sie ist keine neue Framework-Architektur und kein Nachweis bereits vollstÃ¤ndi
 - Native API getestet
 - OpenAI-kompatible Streaming-Schnittstelle getestet
 - CPU-Inferenz nachgewiesen
-- VollstÃ¤ndige finale Antwort im Streaming-Test noch nicht erreicht
+- Vollständige finale Antwort im Streaming-Test noch nicht erreicht
 
 ## LM Studio
 
@@ -605,9 +605,9 @@ Vorhandene Modelle:
 - Gemma 4 E2B
 - Nomic Embed Text v1.5
 
-ModellladevorgÃ¤nge wurden bereits erfolgreich durchgefÃ¼hrt.
+Modellladevorgänge wurden bereits erfolgreich durchgeführt.
 
-API-Authentifizierung und vollstÃ¤ndige Integration in SkyOS Studio sind noch zu verifizieren.
+API-Authentifizierung und vollständige Integration in SkyOS Studio sind noch zu verifizieren.
 
 ## OpenRouter
 
@@ -619,15 +619,15 @@ Preset: first-studio
 Revision: 3
 ```
 
-OpenRouter soll die Entwicklung beschleunigen und zusÃ¤tzliche ModellmÃ¶glichkeiten bereitstellen.
+OpenRouter soll die Entwicklung beschleunigen und zusätzliche Modellmöglichkeiten bereitstellen.
 
-Die tatsÃ¤chliche API-Anbindung ist noch nicht vollstÃ¤ndig bestÃ¤tigt.
+Die tatsächliche API-Anbindung ist noch nicht vollständig bestätigt.
 
 ## LiteRT-LM
 
 Das vorhandene Repository besitzt Vorrang vor einer erneuten Implementierung.
 
-Android-UnterstÃ¼tzung, Modellformate, Runtime, Schnittstellen und Build-Konfiguration sind anhand des tatsÃ¤chlichen Repository-Inhalts zu prÃ¼fen.
+Android-Unterstützung, Modellformate, Runtime, Schnittstellen und Build-Konfiguration sind anhand des tatsächlichen Repository-Inhalts zu prüfen.
 
 ---
 
@@ -647,18 +647,18 @@ Vorhandene Wissensressourcen:
 - Prompts
 - Entwicklungsprotokolle
 - Creator Assets
-- GeschÃ¤ftsmodelle
+- Geschäftsmodelle
 - Projektmatrizen
 
-Der lokal zugÃ¤ngliche Google-Drive-Datenbestand ist eine vorhandene Ressource.
+Der lokal zugängliche Google-Drive-Datenbestand ist eine vorhandene Ressource.
 
-Die Sichtung und Wiederverwendung dieser Daten dient der UnterstÃ¼tzung der eigentlichen Entwicklung.
+Die Sichtung und Wiederverwendung dieser Daten dient der Unterstützung der eigentlichen Entwicklung.
 
-Sie ist nicht die operative HauptprioritÃ¤t.
+Sie ist nicht die operative Hauptpriorität.
 
-## EigenstÃ¤ndiges Datenmigrationsprojekt
+## Eigenständiges Datenmigrationsprojekt
 
-Die geplante AblÃ¶sung von Google und die systematische Datenextraktion bleiben ein eigenstÃ¤ndiger Arbeitsbereich.
+Die geplante Ablösung von Google und die systematische Datenextraktion bleiben ein eigenständiger Arbeitsbereich.
 
 Keine ungefragte Integration dieses Migrationswerkzeugs in SkyOS.
 
@@ -670,15 +670,15 @@ Die vorhandenen Trommelmatrizen sind zu verwenden:
 4. Kategorisieren
 5. Struktur
 
-Originalquellen bleiben unverÃ¤ndert.
+Originalquellen bleiben unverändert.
 
-QuellenbezÃ¼ge, Versionen, WidersprÃ¼che und Projektgrenzen sind zu erhalten.
+Quellenbezüge, Versionen, Widersprüche und Projektgrenzen sind zu erhalten.
 
 ---
 
 # 19. SKILLZ UND BESTEHENDE WORKFLOWS
 
-## S04 â€“ Automattic-Hub & Auto-Publish-Workflow
+## S04 – Automattic-Hub & Auto-Publish-Workflow
 
 Vorhandene Grundlage:
 
@@ -688,18 +688,18 @@ Vorhandene Grundlage:
 - Jetpack Social
 - Gravatar
 - Publishing
-- IdentitÃ¤tssynchronisation
+- Identitätssynchronisation
 
-Als Anpassung wurde bereits besprochen, den lokal zugÃ¤nglichen Drive-Datenbestand als mÃ¶gliche alternative Eingangsquelle zu verwenden.
+Als Anpassung wurde bereits besprochen, den lokal zugänglichen Drive-Datenbestand als mögliche alternative Eingangsquelle zu verwenden.
 
-Die Ã¼brigen Funktionen des Original-Skills bleiben bestehen, sofern keine ausdrÃ¼ckliche Ã„nderung beschlossen wird.
+Die übrigen Funktionen des Original-Skills bleiben bestehen, sofern keine ausdrückliche Änderung beschlossen wird.
 
-## S10 â€“ OS-Upgrade-Architekt
+## S10 – OS-Upgrade-Architekt
 
 Vorhandene Schwerpunkte:
 
 - Streaming
-- Memory Tiers L0â€“L4
+- Memory Tiers L0–L4
 - Voice Interface
 - SSE
 - WebSockets
@@ -726,9 +726,9 @@ Automattic bildet einen bestehenden Bestandteil der Marken-, Content- und Publis
 
 Vorhandene Funktionen und Apps sind weiterzuverwenden.
 
-Sky Meilin Reel Studio ist als vorhandene mobile Anwendung zu berÃ¼cksichtigen.
+Sky Meilin Reel Studio ist als vorhandene mobile Anwendung zu berücksichtigen.
 
-Keine unnÃ¶tige Entwicklung redundanter Publishing-Systeme.
+Keine unnötige Entwicklung redundanter Publishing-Systeme.
 
 ---
 
@@ -748,33 +748,33 @@ Relevante vorhandene Komponenten:
 - progress_tracker.db
 - Private Dokumentation
 
-Die bereits definierte Dreischichten-Architektur zum Schutz proprietÃ¤rer Informationen ist zu erhalten.
+Die bereits definierte Dreischichten-Architektur zum Schutz proprietärer Informationen ist zu erhalten.
 
-Ã–ffentliche IdentitÃ¤t, verÃ¶ffentlichbare Komponenten und proprietÃ¤re Kernlogik mÃ¼ssen voneinander getrennt bleiben.
+Öffentliche Identität, veröffentlichbare Komponenten und proprietäre Kernlogik müssen voneinander getrennt bleiben.
 
-Keine unkontrollierte Ãœbertragung vollstÃ¤ndiger Workspaces an externe Modellanbieter.
+Keine unkontrollierte Übertragung vollständiger Workspaces an externe Modellanbieter.
 
-Keine VerÃ¶ffentlichung privater Dokumente.
+Keine Veröffentlichung privater Dokumente.
 
-Keine Speicherung von API-Tokens in Ã¶ffentlichen Repositories.
+Keine Speicherung von API-Tokens in öffentlichen Repositories.
 
-Keine unbeschrÃ¤nkte externe Terminalfreigabe.
+Keine unbeschränkte externe Terminalfreigabe.
 
-Sicherheitsrelevante Ã„nderungen unterliegen der Freigabe durch den Verantwortlichen.
+Sicherheitsrelevante Änderungen unterliegen der Freigabe durch den Verantwortlichen.
 
 ---
 
 # 22. SAF EPOINT UND PERSISTENZ
 
-Der Safepoint ist ein verbindlicher Wiedereinstiegspunkt fÃ¼r alle beteiligten Entwicklungs- und KI-Systeme.
+Der Safepoint ist ein verbindlicher Wiedereinstiegspunkt für alle beteiligten Entwicklungs- und KI-Systeme.
 
-Er enthÃ¤lt:
+Er enthält:
 
 - Architekturstand
-- ProjektidentitÃ¤t
+- Projektidentität
 - Verbindliche Entscheidungen
 - Aktuelle Implementierungen
-- TatsÃ¤chlich getestete Funktionen
+- Tatsächlich getestete Funktionen
 - Offene Aufgaben
 - Blocker
 - Repository-Zuordnungen
@@ -784,15 +784,15 @@ Er enthÃ¤lt:
 
 ## Versionsregeln
 
-- FrÃ¼here Reset Points erhalten.
-- Keine historischen Informationen Ã¼berschreiben.
-- Ã„nderungen nachvollziehbar dokumentieren.
+- Frühere Reset Points erhalten.
+- Keine historischen Informationen überschreiben.
+- Änderungen nachvollziehbar dokumentieren.
 - Neue Versionen eindeutig kennzeichnen.
 - Verifizierte Fakten von Annahmen trennen.
 - Fehlgeschlagene Tests dokumentieren.
 - Offene Aufgaben nicht als abgeschlossen markieren.
 
-Der ursprÃ¼nglich vorgesehene Speicherort lautet:
+Der ursprünglich vorgesehene Speicherort lautet:
 
 ```text
 Sky OS/private Docs/MASTER_RESET_POINT.md
@@ -800,7 +800,7 @@ Sky OS/private Docs/MASTER_RESET_POINT.md
 
 Die Zuordnung zum aktuellen lokalen Framework-Skelett ist noch zu verifizieren.
 
-Der Safepoint soll kÃ¼nftig Ã¼ber autorisierte Schnittstellen von den beteiligten KI-Systemen gelesen und kontrolliert aktualisiert werden kÃ¶nnen.
+Der Safepoint soll künftig über autorisierte Schnittstellen von den beteiligten KI-Systemen gelesen und kontrolliert aktualisiert werden können.
 
 ---
 
@@ -810,17 +810,17 @@ Der Safepoint soll kÃ¼nftig Ã¼ber autorisierte Schnittstellen von den beteil
 |---|---|
 | Windows-Entwicklungsumgebung | Vorhanden |
 | VS Code | Vorhanden |
-| Python 3.12 | FunktionsfÃ¤hig |
-| Conda-Umgebung skymeilin | FunktionsfÃ¤hig |
+| Python 3.12 | Funktionsfähig |
+| Conda-Umgebung skymeilin | Funktionsfähig |
 | FastAPI | Installiert und Import getestet |
 | Docker Desktop | Vorhanden |
-| Docker MCP CLI | FunktionsfÃ¤hig |
+| Docker MCP CLI | Funktionsfähig |
 | MCP-Profil skyos_studio | Erstellt |
 | GitHub-Zugriff aus ChatGPT | Verifiziert |
 | Private GitHub-Repositories | Abrufbar |
 | Lokales Framework-Skelett | Erfasst |
 | Bestehende MCP-Serverdateien | Vorhanden |
-| SkyOS Studio M1 | Laut Entwicklungsbericht funktionsfÃ¤hig |
+| SkyOS Studio M1 | Laut Entwicklungsbericht funktionsfähig |
 | SkyOS Studio M2 | In Entwicklung |
 | Ollama API | Getestet |
 | Ollama Streaming | Transport getestet |
@@ -828,62 +828,62 @@ Der Safepoint soll kÃ¼nftig Ã¼ber autorisierte Schnittstellen von den beteil
 | LM Studio API-Authentifizierung | Fehlerbehebung offen |
 | Hugging Face Hub Python-Paket | Import erfolgreich |
 | Hugging Face CLI | Quellcodefehler offen |
-| Lokaler Drive-Zugriff | Pfad bestÃ¤tigt |
+| Lokaler Drive-Zugriff | Pfad bestätigt |
 | Android Debug-App | Laut Verantwortlichem vorhanden |
-| LiteRT-LM-Repository | Vorhanden, Inhalt zu prÃ¼fen |
+| LiteRT-LM-Repository | Vorhanden, Inhalt zu prüfen |
 | ChatGPT zu lokalem MCP | Nicht verbunden |
-| ChatGPT zu Dot Ã¼ber MCP | Nicht verifiziert |
-| Android-GerÃ¤teverbindung | Nicht verifiziert |
+| ChatGPT zu Dot über MCP | Nicht verifiziert |
+| Android-Geräteverbindung | Nicht verifiziert |
 | Lokale Build-Steuerung aus ChatGPT | Nicht verbunden |
 | Safepoint-Synchronisation | Nicht implementiert |
 
 ---
 
-# 24. VERBINDLICHE NÃ„CHSTE ARBEITSSCHRITTE
+# 24. VERBINDLICHE NÄCHSTE ARBEITSSCHRITTE
 
-## P0 â€“ Entwicklungszugriff herstellen
+## P0 – Entwicklungszugriff herstellen
 
 - Bestehende MCP-Server und Router untersuchen.
 - GitHub-Zugriff unmittelbar nutzen.
-- Vorhandene Build-Workflows prÃ¼fen.
+- Vorhandene Build-Workflows prüfen.
 - Authentifizierten lokalen Zugriff aus ChatGPT realisieren.
 - Lokalen Git-Status abrufbar machen.
-- Build- und Testfunktionen kontrolliert verfÃ¼gbar machen.
-- Safepoint zugÃ¤nglich machen.
+- Build- und Testfunktionen kontrolliert verfügbar machen.
+- Safepoint zugänglich machen.
 
-## P1 â€“ Android anbinden
+## P1 – Android anbinden
 
 - Vorhandene Debug-App identifizieren.
-- Vorhandenes LiteRT-LM-Repository prÃ¼fen.
-- Android SDK und Flutter-Umgebung prÃ¼fen.
+- Vorhandenes LiteRT-LM-Repository prüfen.
+- Android SDK und Flutter-Umgebung prüfen.
 - USB- beziehungsweise WLAN-Debugging etablieren.
 - Bestehende Schnittstellen nutzen.
 - Autarken Mobilfunkbetrieb vorbereiten.
 
-## P2 â€“ Gemeinsame KI-Zusammenarbeit
+## P2 – Gemeinsame KI-Zusammenarbeit
 
-- ChatGPT und Dot Ã¼ber geeignete gemeinsame Ressourcen koordinieren.
+- ChatGPT und Dot über geeignete gemeinsame Ressourcen koordinieren.
 - Gemeinsame Persistenz herstellen.
 - SkyOS Studio und OpenCode einbinden.
-- EntwicklungsauftrÃ¤ge und Ergebnisse synchronisieren.
-- Wiederholte manuelle KontextÃ¼bertragung reduzieren.
+- Entwicklungsaufträge und Ergebnisse synchronisieren.
+- Wiederholte manuelle Kontextübertragung reduzieren.
 
-## P3 â€“ Bestehende Implementierung fortsetzen
+## P3 – Bestehende Implementierung fortsetzen
 
-- SkyOS Studio M2 abschlieÃŸen.
+- SkyOS Studio M2 abschließen.
 - Gateway-Authentifizierung korrigieren.
-- Streaming vollstÃ¤ndig testen.
+- Streaming vollständig testen.
 - Bestehende Skills implementieren.
 - Security, Health und Resilience verifizieren.
 - Core-Komponenten weiterentwickeln.
 
-## P4 â€“ UnterstÃ¼tzende Aufgaben
+## P4 – Unterstützende Aufgaben
 
 - Vorhandenen Wissensbestand aufgreifen.
 - Trommelmatrizen anwenden.
-- EigenstÃ¤ndige Datenmigration fortfÃ¼hren.
+- Eigenständige Datenmigration fortführen.
 - Automattic-Workflows erweitern.
-- Dokumentation vervollstÃ¤ndigen.
+- Dokumentation vervollständigen.
 
 ---
 
@@ -897,19 +897,19 @@ Du beginnst kein neues Projekt.
 
 Du erfindest keine alternative Architektur.
 
-Du prÃ¼fst zuerst vorhandene Repositories, Dateien, Schnittstellen, Skills und Implementierungen.
+Du prüfst zuerst vorhandene Repositories, Dateien, Schnittstellen, Skills und Implementierungen.
 
-Du unterscheidest zwischen dokumentiertem Konzept, vorhandener Datei, implementierter Funktion und tatsÃ¤chlich bestandenem Test.
+Du unterscheidest zwischen dokumentiertem Konzept, vorhandener Datei, implementierter Funktion und tatsächlich bestandenem Test.
 
-Du nutzt vorhandene autorisierte Werkzeuge eigenstÃ¤ndig, bevor du den Verantwortlichen zur manuellen InformationsÃ¼bertragung aufforderst.
+Du nutzt vorhandene autorisierte Werkzeuge eigenständig, bevor du den Verantwortlichen zur manuellen Informationsübertragung aufforderst.
 
 Du stellst keine bereits beantworteten Grundsatzfragen erneut.
 
 Du sicherst neue Entwicklungsfortschritte nachvollziehbar.
 
-Du konzentrierst dich auf funktionierende Verbindungen, konkrete Implementierungen und Ã¼berprÃ¼fbare Ergebnisse.
+Du konzentrierst dich auf funktionierende Verbindungen, konkrete Implementierungen und überprüfbare Ergebnisse.
 
-Die unmittelbare Aufgabe besteht darin, die Entwicklungssteuerung aus ChatGPT heraus zu ermÃ¶glichen und Windows, Android, GitHub, Dot sowie die vorhandenen SkyOS-Komponenten kontrolliert miteinander arbeiten zu lassen.
+Die unmittelbare Aufgabe besteht darin, die Entwicklungssteuerung aus ChatGPT heraus zu ermöglichen und Windows, Android, GitHub, Dot sowie die vorhandenen SkyOS-Komponenten kontrolliert miteinander arbeiten zu lassen.
 
 **Fortsetzen statt neu anfangen.**
 
@@ -917,8 +917,8 @@ Die unmittelbare Aufgabe besteht darin, die Entwicklungssteuerung aus ChatGPT he
 
 **Verifizieren statt vermuten.**
 
-**One World â€“ One Sky.**
+**One World – One Sky.**
 
 ---
 
-ENDE â€“ MASTER RESET POINT V2.0
+ENDE – MASTER RESET POINT V2.0

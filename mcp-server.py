@@ -124,6 +124,11 @@ TOOLS: list[dict[str, Any]] = [
         "description": "Liest das zuletzt gespeicherte Build- oder Testergebnis.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
+    {
+        "name": "device_status",
+        "description": "Fragt verbundene Android-Geraete ueber ADB lesend ab.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
 ]
 
 
@@ -309,6 +314,18 @@ def handle(method: str, params: dict[str, Any]) -> Any:
             if not log_file.is_file():
                 return {"content": [{"type": "text", "text": "Noch kein bestaetigter Build- oder Testlauf gespeichert."}]}
             return {"content": [{"type": "text", "text": log_file.read_text(encoding="utf-8")}]}
+        if name == "device_status":
+            try:
+                result = subprocess.run(
+                    ["adb", "devices", "-l"], cwd=ROOT, capture_output=True,
+                    text=True, timeout=10, check=True,
+                )
+                status = {"available": True, "devices": result.stdout.splitlines()[1:]}
+            except FileNotFoundError:
+                status = {"available": False, "detail": "adb wurde im PATH nicht gefunden"}
+            except subprocess.SubprocessError as error:
+                status = {"available": False, "detail": str(error)}
+            return {"content": [{"type": "text", "text": json.dumps(status, ensure_ascii=False)}]}
         raise ValueError(f"unbekanntes Tool: {name}")
     raise ValueError(f"unbekannte Methode: {method}")
 

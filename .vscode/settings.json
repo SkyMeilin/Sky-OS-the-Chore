@@ -1,0 +1,11 @@
+{
+  "python.defaultInterpreterPath": "C:/Users/agenc/AppData/Local/Programs/Python/Python312/python.exe",
+  "python.analysis.exclude": [
+    "**/SkyOS-backup/**",
+    "**/SkyOS-old-git-meta/**",
+    "**/node_modules/**",
+    "**/.gradle/**",
+    "**/build/**",
+    "**/.venv/**"
+  ]
+}

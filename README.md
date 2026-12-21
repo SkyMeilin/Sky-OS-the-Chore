@@ -4,6 +4,16 @@ Python-Projekt fuer lokale Modellaufrufe, die SkyOS-Kernbausteine und die
 Compose-Multiplatform-App. Alle Python-Kernmodule nutzen nur die
 Standardbibliothek.
 
+## Orientierung im Repository
+
+- `skyos/`: Python-Kernlogik wie Security-Agent, Orchestrator und WORM-Ledger.
+- `src/`: lokaler Modell-Client und CLI, inklusive Ollama/LM-Studio-Anbindung.
+- `composeApp/`, `gradle/`: Kotlin/Compose-App und Build-Konfiguration.
+- `tests/`, `scripts/`, `docs/`: Tests, Wartungsskripte und Projektdokumentation.
+- `data/L4_organized/`: Laufzeitdatenbank, Ledger und Siegel.
+- `Agency-Level-Up/`, `Sicherheitsrichtlinien/`, `SkyOS-Chore/`, `rag-v1/`,
+  `js-code-sandbox/`, `Wasserkocher-Benchmark/`: eigenständige Teilprojekte.
+
 ## Kernkomponenten
 
 | Komponente | Datei | Zweck |
@@ -38,6 +48,14 @@ Ollama nutzt standardmaessig `http://127.0.0.1:11434`, LM Studio
 ```sh
 python src/main.py "Wie schreibe ich einen Unit-Test in Python?"
 python -m unittest discover -s tests
+```
+
+Fuer LM Studio den lokalen Server starten und den Provider waehlen:
+
+```powershell
+$env:SKYOS_MODEL_PROVIDER = "lmstudio"
+$env:SKYOS_MODEL = "<Modellkennung aus LM Studio>"
+python src/main.py "Wie schreibe ich einen Unit-Test in Python?"
 ```
 
 ## Tests und Pruefungen

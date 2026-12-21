@@ -7,5 +7,17 @@
     "**/.gradle/**",
     "**/build/**",
     "**/.venv/**"
-  ]
+  ],
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.gradle": true,
+    "**/build": true,
+    "**/node_modules": true,
+    "**/.tmp.drivedownload": true,
+    "**/.tmp.driveupload": true,
+    "**/*.zip": true,
+    "SkyOS-backup": true,
+    "SkyOS-old-git-meta": true
+  }
 }

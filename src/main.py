@@ -24,7 +24,8 @@ def main():
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": args.prompt},
     ]
-    reply = ask_model(endpoint, model, messages, provider, os.getenv("LM_API_TOKEN"))
+    api_token = os.getenv("LM_API_TOKEN") if provider in {"lmstudio", "lm-studio"} else None
+    reply = ask_model(endpoint, model, messages, provider, api_token)
     print(reply)
 
 

@@ -119,6 +119,11 @@ TOOLS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "build_logs",
+        "description": "Liest das zuletzt gespeicherte Build- oder Testergebnis.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
 ]
 
 
@@ -149,12 +154,18 @@ def run_checked(command: list[str], confirm: bool, timeout: int = 900) -> dict[s
         result = subprocess.run(
             command, cwd=ROOT, capture_output=True, text=True, timeout=timeout,
         )
-        return {
+        report = {
             "status": "completed" if result.returncode == 0 else "failed",
             "exit_code": result.returncode,
             "stdout": result.stdout[-20_000:],
             "stderr": result.stderr[-20_000:],
         }
+        logs = ROOT / "logs"
+        logs.mkdir(exist_ok=True)
+        (logs / "last-build-or-test.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        return report
     except (OSError, subprocess.SubprocessError) as error:
         return {"status": "error", "detail": str(error)}
 
@@ -293,6 +304,11 @@ def handle(method: str, params: dict[str, Any]) -> Any:
             with destination.open("a", encoding="utf-8", newline="\n") as stream:
                 stream.write(f"\n## Status update\n\n{note}\n")
             return {"content": [{"type": "text", "text": "Statusvermerk angehaengt."}]}
+        if name == "build_logs":
+            log_file = ROOT / "logs" / "last-build-or-test.json"
+            if not log_file.is_file():
+                return {"content": [{"type": "text", "text": "Noch kein bestaetigter Build- oder Testlauf gespeichert."}]}
+            return {"content": [{"type": "text", "text": log_file.read_text(encoding="utf-8")}]}
         raise ValueError(f"unbekanntes Tool: {name}")
     raise ValueError(f"unbekannte Methode: {method}")
 

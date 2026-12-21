@@ -1,5 +1,5 @@
 from pathlib import Path
-from mcp.server.fastmcp import FastMCP  # pyright: ignore[reportMissingImports, reportUnknownVariableType]
+from mcp.server.fastmcp import FastMCP  # pyright: ignore[reportMissingImports, reportUnknownVariableType, reportAttributeAccessIssue]
 
 app: FastMCP = FastMCP("SkyOS")  # pyright: ignore[reportUnknownVariableType]
 root = Path(__file__).resolve().parent.parent

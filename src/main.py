@@ -12,7 +12,9 @@ def main():
     parser.add_argument("prompt", help="Deine Frage oder Programmieraufgabe")
     args = parser.parse_args()
 
-    endpoint = os.getenv("SKYOS_MODEL_URL", "http://127.0.0.1:11434")
+    provider = os.getenv("SKYOS_MODEL_PROVIDER", "ollama").strip().lower()
+    default_url = "http://127.0.0.1:1234" if provider in {"lmstudio", "lm-studio"} else "http://127.0.0.1:11434"
+    endpoint = os.getenv("SKYOS_MODEL_URL", default_url)
     model = os.getenv("SKYOS_MODEL", "").strip()
 
     if not model:
@@ -22,7 +24,7 @@ def main():
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": args.prompt},
     ]
-    reply = ask_model(endpoint, model, messages)
+    reply = ask_model(endpoint, model, messages, provider, os.getenv("LM_API_TOKEN"))
     print(reply)
 
 

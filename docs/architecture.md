@@ -25,6 +25,6 @@
 
 - iOS-Unterstuetzung.
 - USB-/ADB-Geraeteerkennung und -Steuerung.
-- Externe Modell-Gateways (LM Studio/Ollama) im Livebetrieb: `src/model_client.py` ist vorhanden, die Erreichbarkeit haengt von der lokalen `.env` ab.
+- Externe Modell-Gateways (LM Studio/Ollama): `src/model_client.py` unterstuetzt die lokalen Chat-APIs; die Erreichbarkeit haengt von der lokalen Serverkonfiguration ab.
 
 Diese Punkte bleiben bewusst aussen vor, bis Verhalten, Berechtigungen und lokale Komponenten verifiziert sind.

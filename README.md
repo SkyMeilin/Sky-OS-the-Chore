@@ -29,8 +29,11 @@ Mit ZIP exportieren laedt eine Kopie des aktiven Projekts herunter.
 
 ## Python-Beispiel starten
 
-Starte Ollama und setze `SKYOS_MODEL` auf einen installierten Modellnamen.
-Optional setzt `SKYOS_MODEL_URL` die Basisadresse deines Servers.
+Waehle Ollama oder LM Studio mit `SKYOS_MODEL_PROVIDER` (`ollama` oder
+`lmstudio`) und setze `SKYOS_MODEL` auf einen installierten Modellnamen.
+Ollama nutzt standardmaessig `http://127.0.0.1:11434`, LM Studio
+`http://127.0.0.1:1234`. `SKYOS_MODEL_URL` ueberschreibt die Basisadresse;
+`LM_API_TOKEN` wird bei gesetztem Wert als Bearer-Token gesendet.
 
 ```sh
 python src/main.py "Wie schreibe ich einen Unit-Test in Python?"

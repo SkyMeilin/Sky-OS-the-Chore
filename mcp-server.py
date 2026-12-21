@@ -129,6 +129,11 @@ TOOLS: list[dict[str, Any]] = [
         "description": "Fragt verbundene Android-Geraete ueber ADB lesend ab.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
+    {
+        "name": "github_status",
+        "description": "Prueft lokale GitHub-CLI-Anmeldung und Git-Remote-Konfiguration, ohne Tokens auszugeben.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
 ]
 
 
@@ -325,6 +330,22 @@ def handle(method: str, params: dict[str, Any]) -> Any:
             except subprocess.SubprocessError as error:
                 status = {"available": False, "detail": str(error)}
             return {"content": [{"type": "text", "text": json.dumps(status, ensure_ascii=False)}]}
+        if name == "github_status":
+            remotes = git_read("remote", "-v").splitlines()
+            try:
+                auth = subprocess.run(
+                    ["gh", "auth", "status"], cwd=ROOT, capture_output=True,
+                    text=True, timeout=10,
+                )
+                authenticated = auth.returncode == 0
+                detail = "GitHub CLI angemeldet" if authenticated else "GitHub CLI nicht angemeldet"
+            except FileNotFoundError:
+                authenticated = False
+                detail = "GitHub CLI (gh) wurde im PATH nicht gefunden"
+            except subprocess.SubprocessError:
+                authenticated = False
+                detail = "GitHub-CLI-Status konnte nicht gelesen werden"
+            return {"content": [{"type": "text", "text": json.dumps({"authenticated": authenticated, "detail": detail, "remotes": remotes}, ensure_ascii=False)}]}
         raise ValueError(f"unbekanntes Tool: {name}")
     raise ValueError(f"unbekannte Methode: {method}")
 

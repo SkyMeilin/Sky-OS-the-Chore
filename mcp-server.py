@@ -104,6 +104,11 @@ TOOLS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "read_safepoint",
+        "description": "Liest den SkyOS Master Reset Point im Projektordner docs/.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
 ]
 
 
@@ -263,6 +268,9 @@ def handle(method: str, params: dict[str, Any]) -> Any:
         if name == "run_tests":
             result = run_checked([sys.executable, "-m", "unittest", "discover", "-s", "tests"], arguments.get("confirm") is True)
             return {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}]}
+        if name == "read_safepoint":
+            safe_point = ROOT / "docs" / "MASTER_RESET_POINT_V2.md"
+            return {"content": [{"type": "text", "text": read_file(safe_point.relative_to(ROOT).as_posix())}]}
         raise ValueError(f"unbekanntes Tool: {name}")
     raise ValueError(f"unbekannte Methode: {method}")
 

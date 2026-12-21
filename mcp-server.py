@@ -81,6 +81,29 @@ TOOLS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "run_build",
+        "description": "Startet einen erlaubten SkyOS Build nach expliziter Bestätigung.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "target": {"type": "string", "enum": ["android_debug", "desktop"]},
+                "confirm": {"type": "boolean"},
+            },
+            "required": ["target", "confirm"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "run_tests",
+        "description": "Startet die vorhandenen Python-Tests nach expliziter Bestätigung.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"confirm": {"type": "boolean"}},
+            "required": ["confirm"],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -102,6 +125,23 @@ def git_read(*args: str, timeout: float = 10) -> str:
         timeout=timeout, check=True,
     )
     return result.stdout
+
+
+def run_checked(command: list[str], confirm: bool, timeout: int = 900) -> dict[str, Any]:
+    if confirm is not True:
+        return {"status": "human_gate_required", "preview": command}
+    try:
+        result = subprocess.run(
+            command, cwd=ROOT, capture_output=True, text=True, timeout=timeout,
+        )
+        return {
+            "status": "completed" if result.returncode == 0 else "failed",
+            "exit_code": result.returncode,
+            "stdout": result.stdout[-20_000:],
+            "stderr": result.stderr[-20_000:],
+        }
+    except (OSError, subprocess.SubprocessError) as error:
+        return {"status": "error", "detail": str(error)}
 
 
 def list_files(limit: int = 200) -> list[str]:
@@ -210,6 +250,19 @@ def handle(method: str, params: dict[str, Any]) -> Any:
             count = max(1, min(int(arguments.get("limit", 10)), 50))
             log = git_read("log", f"-{count}", "--oneline", "--decorate")
             return {"content": [{"type": "text", "text": log}]}
+        if name == "run_build":
+            target = arguments.get("target")
+            tasks = {
+                "android_debug": "assembleDebug",
+                "desktop": "composeApp:compileKotlinDesktop",
+            }
+            if target not in tasks:
+                raise ValueError("Buildziel nicht erlaubt")
+            result = run_checked([str(ROOT / "gradlew.bat"), tasks[target]], arguments.get("confirm") is True)
+            return {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}]}
+        if name == "run_tests":
+            result = run_checked([sys.executable, "-m", "unittest", "discover", "-s", "tests"], arguments.get("confirm") is True)
+            return {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}]}
         raise ValueError(f"unbekanntes Tool: {name}")
     raise ValueError(f"unbekannte Methode: {method}")
 

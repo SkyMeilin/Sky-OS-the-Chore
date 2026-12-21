@@ -1,6 +1,12 @@
+import sys
 import unittest
+from pathlib import Path
 
-from src.prompts import SYSTEM_PROMPT  # type: ignore
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.prompts import SYSTEM_PROMPT  # type: ignore  # noqa: E402
 
 
 class PromptTests(unittest.TestCase):

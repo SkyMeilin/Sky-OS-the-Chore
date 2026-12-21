@@ -6,8 +6,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+SRC = ROOT / "src"
+for candidate in (ROOT, SRC):
+    if str(candidate) not in sys.path:
+        sys.path.insert(0, str(candidate))
 
 DOC = ROOT / "docs" / "ALLGEMEINE_WISSENSDATENBANK_PASCAL.md"
 
@@ -28,7 +30,7 @@ class KnowledgeBaseTests(unittest.TestCase):
             "4-Stufen-Laborprinzip",
             "GRAVATAR_API_KEY",
             "data/L4_organized/worm_ledger.jsonl",
-            "progress_tracker.py",
+            "src/skyos/progress_tracker.py",
             "Quellenverzeichnis [1]–[38]",
         ):
             self.assertIn(needle, self.text, f"fehlt in Wissensdatenbank: {needle}")
@@ -39,15 +41,15 @@ class KnowledgeBaseTests(unittest.TestCase):
 
     def test_referenced_core_files_exist(self) -> None:
         for relative in (
-            "skyos/worm_ledger.py",
-            "skyos/seal.py",
-            "skyos/orchestrator.py",
-            "skyos/bos_container.py",
-            "skyos/labor_prinzip.py",
-            "progress_tracker.py",
-            "skyos/security_agent.py",
+            "src/skyos/worm_ledger.py",
+            "src/skyos/seal.py",
+            "src/skyos/orchestrator.py",
+            "src/skyos/bos_container.py",
+            "src/skyos/labor_prinzip.py",
+            "src/skyos/progress_tracker.py",
+            "src/skyos/security_agent.py",
             "app.py",
-            "skyos_agent_bridge.py",
+            "src/skyos_agent_bridge.py",
             "data/L4_organized/worm_ledger.jsonl",
             "data/L4_organized/progress_tracker.db",
         ):

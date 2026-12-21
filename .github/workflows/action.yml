@@ -18,4 +18,4 @@ jobs:
         with:
           node-version: "22"
       - name: Check project structure
-        run: node tools/node/check-project.mjs
+        run: node src/tools/node/check-project.mjs

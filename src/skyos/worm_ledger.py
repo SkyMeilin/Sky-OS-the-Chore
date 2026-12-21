@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_LEDGER_PATH = ROOT / "data" / "L4_organized" / "worm_ledger.jsonl"
 GENESIS_HASH = "0" * 64
 

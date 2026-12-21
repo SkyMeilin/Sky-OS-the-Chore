@@ -1,53 +1,53 @@
 {
   "schema": "skyos.agents/v1",
-  "orchestrator": "skyos/orchestrator.py",
+  "orchestrator": "src/skyos/orchestrator.py",
   "agents": [
     {
       "id": "system-orchestrator",
       "role": "Core Engine",
-      "module": "skyos/orchestrator.py",
+      "module": "src/skyos/orchestrator.py",
       "class": "SixVerbOrchestrator"
     },
     {
       "id": "planer-agent",
       "role": "Planung / Dekomposition",
-      "module": "skyos/agents.py",
+      "module": "src/skyos/agents.py",
       "class": "PlanerAgent"
     },
     {
       "id": "sicherheits-agent",
       "role": "Security / PII- und Secrets-Schutz",
-      "module": "skyos/security_agent.py",
+      "module": "src/skyos/security_agent.py",
       "class": "SecurityAgent"
     },
     {
       "id": "anwalts-agent",
       "role": "Compliance / Recht",
-      "module": "skyos/agents.py",
+      "module": "src/skyos/agents.py",
       "class": "AnwaltsAgent"
     },
     {
       "id": "validierungs-agent",
       "role": "Qualitaetskontrolle / Konsistenz-Score",
-      "module": "skyos/agents.py",
+      "module": "src/skyos/agents.py",
       "class": "ValidierungsAgent"
     },
     {
       "id": "support-agent",
       "role": "Ticketing / Kommunikation",
-      "module": "skyos/agents.py",
+      "module": "src/skyos/agents.py",
       "class": "SupportAgent"
     },
     {
       "id": "bos-container-planner-agent",
       "role": "BOS- & KRITIS-Validierung (DIN 14505 / DIN 30722-1)",
-      "module": "skyos/bos_container.py",
+      "module": "src/skyos/bos_container.py",
       "class": "BosContainerPlannerAgent"
     },
     {
       "id": "four-stage-lab",
       "role": "4-Stufen-Laborprinzip / Zertifikate",
-      "module": "skyos/labor_prinzip.py",
+      "module": "src/skyos/labor_prinzip.py",
       "class": "FourStageLab"
     }
   ]

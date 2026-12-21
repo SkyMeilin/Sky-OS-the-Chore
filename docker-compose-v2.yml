@@ -24,4 +24,4 @@ services:
     command:
       - bash
       - -c
-      - python3 -m unittest discover -s tests && python3 skyos_agent_bridge.py && python3 -m unittest discover -s tools/python/tests && node tools/node/check-project.mjs
+      - python3 -m unittest discover -s tests && python3 src/skyos_agent_bridge.py && node src/tools/node/check-project.mjs

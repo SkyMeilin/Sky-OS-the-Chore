@@ -20,4 +20,4 @@ WORKDIR /skyos
 COPY . .
 
 # Default: run the same checks as the CI workflow.
-CMD ["bash", "-c", "python3 -m unittest discover -s tests && python3 -m unittest discover -s tools/python/tests && node tools/node/check-project.mjs"]
+CMD ["bash", "-c", "python3 -m unittest discover -s tests && python3 src/skyos_agent_bridge.py && node src/tools/node/check-project.mjs"]

@@ -20,30 +20,34 @@ import argparse
 import json
 import os
 import re
+import sys
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
-from packages.progress_tracker import ProgressTracker
-from skyos.seal import verify_seal
-from skyos.worm_ledger import append_event, ledger_path, read_entries, verify_chain
-
 ROOT = Path(__file__).resolve().parent
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from skyos.progress_tracker import ProgressTracker  # noqa: E402
+from skyos.seal import verify_seal  # noqa: E402
+from skyos.worm_ledger import append_event, ledger_path, read_entries, verify_chain  # noqa: E402
 MANIFEST_PATH = ROOT / "skyos_manifest.json"
 EVENT_TYPE_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,79}$")
 
 COMPONENT_FILES: dict[str, str] = {
-    "system-orchestrator": "skyos/orchestrator.py",
-    "worm-ledger": "skyos/worm_ledger.py",
-    "sed-security-agent": "skyos/security_agent.py",
-    "progress-tracker": "packages/progress_tracker.py",
-    "bos-container-planner": "skyos/bos_container.py",
-    "four-stage-lab": "skyos/labor_prinzip.py",
-    "agent-bridge": "skyos_agent_bridge.py",
-    "skyos-mcp-gateway": "mcp_server.py",
-    "legacy-mcp-router": "mcp_router.py",
+    "system-orchestrator": "src/skyos/orchestrator.py",
+    "worm-ledger": "src/skyos/worm_ledger.py",
+    "sed-security-agent": "src/skyos/security_agent.py",
+    "progress-tracker": "src/skyos/progress_tracker.py",
+    "bos-container-planner": "src/skyos/bos_container.py",
+    "four-stage-lab": "src/skyos/labor_prinzip.py",
+    "agent-bridge": "src/skyos_agent_bridge.py",
+    "skyos-mcp-gateway": "src/MCP/mcp_server.py",
+    "legacy-mcp-router": "src/MCP/mcp_router.py",
     "knowledge-base": "docs/ALLGEMEINE_WISSENSDATENBANK_PASCAL.md",
 }
 

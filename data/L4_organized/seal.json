@@ -1,8 +1,8 @@
 {
   "asset": "docs/ALLGEMEINE_WISSENSDATENBANK_PASCAL.md",
-  "asset_hash": "891cee7d9056419bfbd80187c537f2dde9c5bc9793fe5b2d99ba04e3b4feed0b",
-  "worm_block": "b98d6d3bb7e199945d6749c676dbf2b701c73f6e269db9338e2535cd3f191f53",
-  "seq": 3,
-  "timestamp": "2026-12-21T13:50:38+00:00",
+  "asset_hash": "9c98b0dccd4a43e87d48900b39b3eb8090050b7e052810ebbb3910acd3f81d67",
+  "worm_block": "664f2c2033acfc0e86fe9c4b23c0b97468a0e960f54c62ab35ebe7bc33ec23ad",
+  "seq": 4,
+  "timestamp": "2026-12-21T15:44:09+00:00",
   "ledger": "C:\\SkyMeilin\\SkyOS\\data\\L4_organized\\worm_ledger.jsonl"
 }

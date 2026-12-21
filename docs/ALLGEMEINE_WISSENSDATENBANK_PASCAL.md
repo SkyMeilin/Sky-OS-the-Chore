@@ -210,14 +210,14 @@ Aktueller Ledger-Status für das Wissens-Update:
 | Ökosystem & Status | SkyOS & Sky Meilin Platform · L4 Organized / Verifiziert | Stand: 14. Oktober 2026 · Urheberrecht: (c) 2026 SkyOS / Pascal / Sky-Meilin-Coaperation |
 | Ledger-Datei | `data/L4_organized/worm_ledger.jsonl` (Block 5) | Revisionssicheres WORM-Ledger (Write Once Read Many) nach ISO/IEC 27037 & § 8a BSIG. |
 | Ziel-Asset | `docs/ALLGEMEINE_WISSENSDATENBANK_PASCAL.md` | Zentrale Master-Wissensdatenbank mit vollständiger Entitätsmatrix und 38 verifizierten Quellen. |
-| Asset-Hash (SHA-256) | `891cee7d9056419bfbd80187c537f2dde9c5bc9793fe5b2d99ba04e3b4feed0b` | Kryptografischer Fingerabdruck des Master-Dokuments (Stand 14. Oktober 2026). |
+| Asset-Hash (SHA-256) | `9c98b0dccd4a43e87d48900b39b3eb8090050b7e052810ebbb3910acd3f81d67` | Kryptografischer Fingerabdruck des Master-Dokuments (Stand 14. Oktober 2026). |
 | Vorgänger-Hash | `ac64d3e93cad952e9c29ecc7bbb2b39cd5e8c712c7d553164717cb4670d2289c` | Verkettung zum vorherigen Revisionsstand (Hash-Chain). |
-| Aktueller WORM-Block | `b98d6d3bb7e199945d6749c676dbf2b701c73f6e269db9338e2535cd3f191f53` | Unveränderlicher Block-Hash im WORM-Ledger. |
+| Aktueller WORM-Block | `664f2c2033acfc0e86fe9c4b23c0b97468a0e960f54c62ab35ebe7bc33ec23ad` | Unveränderlicher Block-Hash im WORM-Ledger. |
 | GitHub Abschluss-Block | `67bc4f28...` (Commit `1b87b22` / Sync `910d447`) | Verankerung des finalen GitHub-Syncs nach `origin/main`. |
 | Datenbank-Architektur | PostgreSQL 16 + WORM-Trigger (`fn_reject_audit_tampering`) | Blockiert jegliche UPDATE- oder DELETE-Befehle in Zone C; Stratum-1 PTP Drift <= 1,2 ms. |
-| Fortschritts-Tracking | `progress_tracker.db` (SQLite, 12 Aktionskarten) + `progress_tracker.py` | Karten 0–11 mit Kategorien Setup, Security, Git, Config, VS Code, Legal, Data Level L4, Security Agent, Monitoring, Core DB, Deployment. |
-| Siegel-Datei | `data/L4_organized/seal.json` | Maschinenlesbarer Nachweis über Asset-Hash, WORM-Block und Ledger-Spitze; Prüfung über `scripts/seal_docs.py --verify`. |
-| Code-Module | `skyos/`, `app.py`, `progress_tracker.py`, `skyos_agent_bridge.py`, `tests/` | Implementierung der Kernbausteine (Orchestrator, WORM-Ledger, Siegel, Security-Agent, BOS-Container, 4-Stufen-Labor, Rollen-Agenten, MCP-Bridge, HTTP-App) mit Tests. |
+| Fortschritts-Tracking | `progress_tracker.db` (SQLite, 12 Aktionskarten) + `src/skyos/progress_tracker.py` | Karten 0–11 mit Kategorien Setup, Security, Git, Config, VS Code, Legal, Data Level L4, Security Agent, Monitoring, Core DB, Deployment. |
+| Siegel-Datei | `data/L4_organized/seal.json` | Maschinenlesbarer Nachweis über Asset-Hash, WORM-Block und Ledger-Spitze; Prüfung über `src/scripts/seal_docs.py --verify`. |
+| Code-Module | `src/skyos/`, `src/MCP/`, `src/scripts/`, `app.py`, `src/skyos_agent_bridge.py`, `tests/` | Implementierung der Kernbausteine (Orchestrator, WORM-Ledger, Siegel, Security-Agent, BOS-Container, 4-Stufen-Labor, Rollen-Agenten, MCP-Bridge, HTTP-App) mit Tests. |
 
 ## 6. Quellenverzeichnis [1]–[38]
 

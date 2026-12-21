@@ -2,19 +2,24 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+for candidate in (ROOT, ROOT / "src"):
+    if str(candidate) not in sys.path:
+        sys.path.insert(0, str(candidate))
 
 from mcp.server.fastmcp import FastMCP  # pyright: ignore[reportMissingImports, reportUnknownVariableType, reportAttributeAccessIssue]
 
 from app import component_status, status_payload
-from packages.progress_tracker import ProgressTracker
+from skyos.progress_tracker import ProgressTracker
 from skyos.security_agent import SecurityAgent
 from skyos.seal import verify_seal
 from skyos.worm_ledger import verify_chain
 
 app: FastMCP = FastMCP("SkyOS")  # pyright: ignore[reportUnknownVariableType]
-ROOT = Path(__file__).resolve().parent
 
 
 @app.tool()  # pyright: ignore[reportUnknownMemberType, reportUntypedFunctionDecorator]

@@ -40,11 +40,7 @@ jobs:
 
       - name: Run Multi-Protocol Agent Bridge Self-Test
         run: |
-          if [ -f skyos_agent_bridge.py ]; then
-            python skyos_agent_bridge.py
-          elif [ -f src/skyos_agent_bridge.py ]; then
-            python src/skyos_agent_bridge.py
-          fi
+          python src/skyos_agent_bridge.py
 
   code-linting:
     name: Code Formatting & Type Checks (Flake8 & Black)

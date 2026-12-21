@@ -33,7 +33,7 @@ def project_info() -> dict[str, Any]:
     """Manifest des Projektstamms lesen (ohne Fehler, wenn nicht vorhanden)."""
     from pathlib import Path
 
-    manifest = Path(__file__).resolve().parent / "skyos_manifest.json"
+    manifest = Path(__file__).resolve().parents[2] / "skyos_manifest.json"
     if manifest.exists():
         return json.loads(manifest.read_text(encoding="utf-8"))
     return {"name": "SkyOS", "version": "unbekannt"}

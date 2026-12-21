@@ -10,11 +10,13 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+SRC = ROOT / "src"
+for candidate in (ROOT, SRC):
+    if str(candidate) not in sys.path:
+        sys.path.insert(0, str(candidate))
 
 import app as skyos_app  # noqa: E402
-from packages.progress_tracker import ProgressTracker  # noqa: E402
+from skyos.progress_tracker import ProgressTracker  # noqa: E402
 
 
 class AppTests(unittest.TestCase):

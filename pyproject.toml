@@ -6,15 +6,15 @@ requires-python = ">=3.10"
 dependencies = []
 
 [tool.pytest.ini_options]
+pythonpath = [".", "src"]
 testpaths = [
     "tests",
-    "src/tests",
-    "tools/python/tests",
-    "Wasserkocher-Benchmark/Wasserkocher-Benchmark/test_benchmark.py",
+    "src/Wasserkocher-Benchmark/Wasserkocher-Benchmark/test_benchmark.py",
 ]
 norecursedirs = [
     "SkyOS-backup",
     "SkyOS-old-git-meta",
+    "Wasserkocher-Benchmark",
     ".git",
     "node_modules",
     "build",

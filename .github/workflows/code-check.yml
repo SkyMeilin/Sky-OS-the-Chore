@@ -19,7 +19,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m unittest discover -s tests
-      - run: python -m unittest discover -s tools/python/tests
 
   project-structure:
     name: Project structure check
@@ -29,4 +28,4 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - run: node tools/node/check-project.mjs
+      - run: node src/tools/node/check-project.mjs

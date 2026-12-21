@@ -6,29 +6,33 @@ Standardbibliothek.
 
 ## Orientierung im Repository
 
-- `skyos/`: Python-Kernlogik wie Security-Agent, Orchestrator und WORM-Ledger.
-- `src/`: lokaler Modell-Client und CLI, inklusive Ollama/LM-Studio-Anbindung.
-- `composeApp/`, `gradle/`: Kotlin/Compose-App und Build-Konfiguration.
-- `tests/`, `scripts/`, `docs/`: Tests, Wartungsskripte und Projektdokumentation.
+- `src/`: eigentlicher Code – `src/skyos/` (Python-Kernlogik wie Security-Agent,
+  Orchestrator und WORM-Ledger), `src/MCP/` (MCP-Gateway, Legacy-Server, Router),
+  `src/scripts/` (Siegel und Gesamtprüfung), `src/tools/` (Projektprüfung),
+  `src/rag-v1/`, `src/Wasserkocher-Benchmark/` sowie Modell-Client und CLI
+  inklusive Ollama/LM-Studio-Anbindung.
+- `composeApp/`, `libs/`: Kotlin/Compose-App, Gradle-Wrapper und Versionskatalog.
+- `tests/`, `docs/`: Tests (inklusive MCP-, Manifest- und Prompt-Tests) und
+  Projektdokumentation (`docs/MCP/`, `docs/private_docs/`).
 - `docs/README.md` erklärt, welche gemeinsame und projektspezifische Dokumente wohin gehören.
 - `data/L4_organized/`: Laufzeitdatenbank, Ledger und Siegel.
-- `Agency-Level-Up/`, `Sicherheitsrichtlinien/`, `SkyOS-Chore/`, `rag-v1/`,
-  `js-code-sandbox/`, `Wasserkocher-Benchmark/`: eigenständige Teilprojekte.
+- `Agency-Level-Up/`, `Sicherheitsrichtlinien/`, `SkyOS-Chore/`,
+  `.vscode/js-code-sandbox/`: eigenständige Teilprojekte.
 
 ## Kernkomponenten
 
 | Komponente | Datei | Zweck |
 | --- | --- | --- |
-| Six-Verb-Orchestrator | `skyos/orchestrator.py` | Deterministische State Machine mit Human-Gate und Security-Gate |
-| WORM-Ledger | `skyos/worm_ledger.py` | Append-only Audit-Log mit SHA-256-Hash-Kette |
-| Dokument-Siegel | `skyos/seal.py` | Versiegelt die Wissensdatenbank (`data/L4_organized/seal.json`) |
-| Progress-Tracker | `packages/progress_tracker.py` | SQLite mit 12 Aktionskarten (0-11) |
-| Security-Agent | `skyos/security_agent.py` | PII-Filter, Secrets-Erkennung, Kommando-Guard |
-| Rollen-Agenten | `skyos/agents.py` | Planer, Anwalt, Validierung, Support |
-| BOS/KRITIS-Container | `skyos/bos_container.py` | DIN 14505 / DIN 30722-1 Validierung |
-| 4-Stufen-Labor | `skyos/labor_prinzip.py` | Audits und Zertifikate (Score, SHA-256, optional Ed25519) |
-| SkyOS MCP-Gateway | `mcp_server.py` | SkyOS-eigener FastMCP-Server ueber stdio |
-| Agent-Bridge | `skyos_agent_bridge.py` | Self-Test des MCP-Handshakes |
+| Six-Verb-Orchestrator | `src/skyos/orchestrator.py` | Deterministische State Machine mit Human-Gate und Security-Gate |
+| WORM-Ledger | `src/skyos/worm_ledger.py` | Append-only Audit-Log mit SHA-256-Hash-Kette |
+| Dokument-Siegel | `src/skyos/seal.py` | Versiegelt die Wissensdatenbank (`data/L4_organized/seal.json`) |
+| Progress-Tracker | `src/skyos/progress_tracker.py` | SQLite mit 12 Aktionskarten (0-11) |
+| Security-Agent | `src/skyos/security_agent.py` | PII-Filter, Secrets-Erkennung, Kommando-Guard |
+| Rollen-Agenten | `src/skyos/agents.py` | Planer, Anwalt, Validierung, Support |
+| BOS/KRITIS-Container | `src/skyos/bos_container.py` | DIN 14505 / DIN 30722-1 Validierung |
+| 4-Stufen-Labor | `src/skyos/labor_prinzip.py` | Audits und Zertifikate (Score, SHA-256, optional Ed25519) |
+| SkyOS MCP-Gateway | `src/MCP/mcp_server.py` | SkyOS-eigener FastMCP-Server ueber stdio |
+| Agent-Bridge | `src/skyos_agent_bridge.py` | Self-Test des MCP-Handshakes |
 | HTTP-App | `app.py` | Status-, Progress-, WORM- und Seal-Endpunkte |
 | Wissensdatenbank | `docs/ALLGEMEINE_WISSENSDATENBANK_PASCAL.md` | Allgemeine Wissensdatenbank (38 Quellen) |
 
@@ -63,29 +67,29 @@ python src/main.py "Wie schreibe ich einen Unit-Test in Python?"
 
 ```sh
 python -m unittest discover -s tests
-python skyos_agent_bridge.py
-python scripts/verify_all.py
+python src/skyos_agent_bridge.py
+python src/scripts/verify_all.py
 pytest -q
 ```
 
 ## L4-Wissensbasis: WORM und Fortschritt
 
 ```sh
-python packages/progress_tracker.py summary
-python packages/progress_tracker.py update 0 --percent 100 --note "Setup abgeschlossen"
-python -m skyos.security_agent scan --text "Kontakt test@example.com"
-python scripts/seal_docs.py --verify
+python src/skyos/progress_tracker.py summary
+python src/skyos/progress_tracker.py update 0 --percent 100 --note "Setup abgeschlossen"
+python src/skyos/security_agent.py scan --text "Kontakt test@example.com"
+python src/scripts/seal_docs.py --verify
 python app.py --host 127.0.0.1 --port 8080
 ```
 
 Die L4-Dateien liegen unter `data/L4_organized/` (`worm_ledger.jsonl`,
 `seal.json`, `progress_tracker.db`). Die Hash-Kette ist append-only; das
-Siegel wird mit `python scripts/seal_docs.py` erneuert.
+Siegel wird mit `python src/scripts/seal_docs.py` erneuert.
 
 ## SkyOS MCP-Gateway
 
 VS Code und andere MCP-Clients verbinden sich mit dem SkyOS-eigenen Gateway
-`mcp_server.py`. Es stellt lesende Tools fuer Status, Komponenten, Fortschritt,
+`src/MCP/mcp_server.py`. Es stellt lesende Tools fuer Status, Komponenten, Fortschritt,
 Security-Pruefung, WORM-Verifikation und Dokument-Siegel bereit. Schreibende
 Aktionen werden nicht direkt ueber MCP angeboten.
 

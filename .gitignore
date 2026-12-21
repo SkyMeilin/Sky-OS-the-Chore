@@ -51,6 +51,8 @@ logs/
 # --- Node / JS-Sandbox ---
 node_modules/
 .lmstudio/
+!.vscode/.LMstudio/
+!.vscode/.LMstudio/.gitkeep
 
 # --- IDE & OS ---
 .idea/

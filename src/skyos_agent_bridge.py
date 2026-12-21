@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """SkyOS Agent Bridge - Self-Test fuer MCP-Server und -Router (stdio).
 
-CI-Aufruf: ``python skyos_agent_bridge.py`` (Exit 0 = alle Checks OK).
+CI-Aufruf: ``python src/skyos_agent_bridge.py`` (Exit 0 = alle Checks OK).
 
-Der Test startet ``mcp-server.py`` als Subprozess und fuehrt einen
+Der Test startet ``src/MCP/mcp-server.py`` als Subprozess und fuehrt einen
 JSON-RPC-2.0-Handshake durch: initialize, tools/list, ping, project_info.
-Zusaetzlich wird geprueft, dass ``mcp_router.py`` syntaktisch ladbar ist.
+Zusaetzlich wird geprueft, dass ``src/MCP/mcp_router.py`` syntaktisch ladbar ist.
 """
 from __future__ import annotations
 
@@ -16,8 +16,9 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-SERVER = ROOT / "mcp-server.py"
-ROUTER = ROOT / "mcp_router.py"
+MCP = ROOT / "src" / "MCP"
+SERVER = MCP / "mcp-server.py"
+ROUTER = MCP / "mcp_router.py"
 
 
 class MCPStdioClient:

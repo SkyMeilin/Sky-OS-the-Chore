@@ -5,8 +5,8 @@
       "name": "benchmark.py — alle Faelle",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/Wasserkocher-Benchmark/Wasserkocher-Benchmark/benchmark.py",
-      "cwd": "${workspaceFolder}/Wasserkocher-Benchmark/Wasserkocher-Benchmark",
+      "program": "${workspaceFolder}/src/Wasserkocher-Benchmark/Wasserkocher-Benchmark/benchmark.py",
+      "cwd": "${workspaceFolder}/src/Wasserkocher-Benchmark/Wasserkocher-Benchmark",
       "console": "integratedTerminal",
       "args": ["--model", "qwen3:4b"],
       "justMyCode": true
@@ -15,8 +15,8 @@
       "name": "benchmark.py — nur ein Fall (schnell)",
       "type": "debugpy",
       "request": "launch",
-      "program": "${workspaceFolder}/Wasserkocher-Benchmark/Wasserkocher-Benchmark/benchmark.py",
-      "cwd": "${workspaceFolder}/Wasserkocher-Benchmark/Wasserkocher-Benchmark",
+      "program": "${workspaceFolder}/src/Wasserkocher-Benchmark/Wasserkocher-Benchmark/benchmark.py",
+      "cwd": "${workspaceFolder}/src/Wasserkocher-Benchmark/Wasserkocher-Benchmark",
       "console": "integratedTerminal",
       "args": ["--model", "qwen3:4b", "--fall", "PF-03"],
       "justMyCode": true

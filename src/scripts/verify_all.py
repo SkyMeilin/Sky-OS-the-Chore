@@ -7,15 +7,17 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "src"
+for candidate in (ROOT, SRC):
+    if str(candidate) not in sys.path:
+        sys.path.insert(0, str(candidate))
 
 from app import component_status, status_payload  # noqa: E402
-from packages.progress_tracker import ProgressTracker  # noqa: E402
+from skyos.progress_tracker import ProgressTracker  # noqa: E402
 from skyos.seal import verify_seal  # noqa: E402
 from skyos.worm_ledger import verify_chain  # noqa: E402
-from packages.skyos_agent_bridge import run_self_test  # noqa: E402
+from skyos_agent_bridge import run_self_test  # noqa: E402
 
 
 def main() -> int:

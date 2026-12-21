@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DB_PATH = ROOT / "data" / "L4_organized" / "progress_tracker.db"
 VALID_STATUS = ("offen", "in_arbeit", "erledigt", "blockiert")
 

@@ -1,6 +1,11 @@
-# packages
+# packages (zusammengefuehrt)
 
-Reserviert fuer eigenstaendige Pakete. Die aktuelle Kernlogik liegt im Paket
-`packages/` enthaelt den Progress-Tracker und die Agent-Bridge. Die Root-Dateien
-`progress_tracker.py` und `skyos_agent_bridge.py` bleiben als kompatible
-Kommandozeilen-Einstiege erhalten. Die SkyOS-Kernlogik liegt im Paket `skyos/`.
+Die frueheren Module `packages/progress_tracker.py` und
+`packages/skyos_agent_bridge.py` sind in `src/` aufgegangen:
+
+- ProgressTracker: `src/skyos/progress_tracker.py`
+- Agent Bridge: `src/skyos_agent_bridge.py`
+- bisherige Kommandozeilen-Einstiege: `progress_tracker.py` und
+  `skyos_agent_bridge.py` im Repository-Stamm
+
+Die SkyOS-Kernlogik liegt im Paket `src/skyos/`.

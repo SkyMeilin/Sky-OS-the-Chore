@@ -5,7 +5,7 @@
 | JDK | 17 | Kotlin and Gradle builds |
 | Gradle | 8.14.3 via `gradlew.bat` | Android, desktop, and WebAssembly builds |
 | Android SDK | API 36; minimum API 24 | Android target |
-| Node.js/npm | Node.js 20 or newer | `node tools/node/check-project.mjs` |
+| Node.js/npm | Node.js 20 or newer | `node src/tools/node/check-project.mjs` |
 | Python | 3.10 or newer | Optional repository utility |
 | Git | Current stable release | Local version control |
 

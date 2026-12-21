@@ -42,8 +42,8 @@ COMPONENT_FILES: dict[str, str] = {
     "bos-container-planner": "skyos/bos_container.py",
     "four-stage-lab": "skyos/labor_prinzip.py",
     "agent-bridge": "skyos_agent_bridge.py",
-    "mcp-server": "mcp-server.py",
-    "mcp-router": "mcp_router.py",
+    "skyos-mcp-gateway": "mcp_server.py",
+    "legacy-mcp-router": "mcp_router.py",
     "knowledge-base": "docs/ALLGEMEINE_WISSENSDATENBANK_PASCAL.md",
 }
 

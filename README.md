@@ -26,7 +26,7 @@ Standardbibliothek.
 | Rollen-Agenten | `skyos/agents.py` | Planer, Anwalt, Validierung, Support |
 | BOS/KRITIS-Container | `skyos/bos_container.py` | DIN 14505 / DIN 30722-1 Validierung |
 | 4-Stufen-Labor | `skyos/labor_prinzip.py` | Audits und Zertifikate (Score, SHA-256, optional Ed25519) |
-| MCP-Server/-Router | `mcp-server.py`, `mcp_router.py` | JSON-RPC-2.0 ueber stdio |
+| SkyOS MCP-Gateway | `mcp_server.py` | SkyOS-eigener FastMCP-Server ueber stdio |
 | Agent-Bridge | `skyos_agent_bridge.py` | Self-Test des MCP-Handshakes |
 | HTTP-App | `app.py` | Status-, Progress-, WORM- und Seal-Endpunkte |
 | Wissensdatenbank | `docs/ALLGEMEINE_WISSENSDATENBANK_PASCAL.md` | Allgemeine Wissensdatenbank (38 Quellen) |
@@ -80,6 +80,13 @@ python app.py --host 127.0.0.1 --port 8080
 Die L4-Dateien liegen unter `data/L4_organized/` (`worm_ledger.jsonl`,
 `seal.json`, `progress_tracker.db`). Die Hash-Kette ist append-only; das
 Siegel wird mit `python scripts/seal_docs.py` erneuert.
+
+## SkyOS MCP-Gateway
+
+VS Code und andere MCP-Clients verbinden sich mit dem SkyOS-eigenen Gateway
+`mcp_server.py`. Es stellt lesende Tools fuer Status, Komponenten, Fortschritt,
+Security-Pruefung, WORM-Verifikation und Dokument-Siegel bereit. Schreibende
+Aktionen werden nicht direkt ueber MCP angeboten.
 
 ## Deployment
 

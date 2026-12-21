@@ -17,7 +17,8 @@
 - **Rollen-Agenten** (`skyos/agents.py`): Planer-, Anwalts-, Validierungs- und Support-Agent.
 - **BOS/KRITIS-Container** (`skyos/bos_container.py`): Validierung nach DIN 14505 / DIN 30722-1 inkl. `complianceLog`.
 - **4-Stufen-Laborprinzip** (`skyos/labor_prinzip.py`): Dokumenten-Agent, Analyst, Gutachter-Agent, Ombudsstelle; Zertifikate mit SHA-256 und optionaler Ed25519-Signatur.
-- **MCP-Server/-Router** (`mcp-server.py`, `mcp_router.py`, `mcp_server.py`): JSON-RPC ueber stdio; Self-Test ueber `skyos_agent_bridge.py`.
+- **SkyOS-MCP-Gateway** (`mcp_server.py`): zentraler FastMCP-Endpunkt ueber stdio fuer Status, Komponenten, Fortschritt, Security-Pruefung, WORM-Verifikation und Seal-Pruefung. Der REST-Endpunkt `/health` bleibt Fallback.
+- **Legacy-MCP-Prototypen** (`mcp-server.py`, `mcp_router.py`): nicht Teil der aktiven VS-Code-Verbindung.
 - **HTTP-App** (`app.py`): Endpunkte fuer Status, Komponenten, Fortschritt, WORM-Verifikation, Ledger-Eintraege und Siegel-Pruefung.
 - **Deployment** (`deploy/Dockerfile.distroless`, `docker-compose-v2.yml`): Distroless Debian 12, non-root (UID 65532), read-only Root-Filesystem.
 

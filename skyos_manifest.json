@@ -32,8 +32,8 @@
     "progressTracker": "progress_tracker.py",
     "agentBridge": "skyos_agent_bridge.py",
     "httpApp": "app.py",
-    "mcpServer": "mcp-server.py",
-    "mcpRouter": "mcp_router.py",
+    "mcpServer": "mcp_server.py",
+    "mcpGateway": "mcp_server.py",
     "knowledgeBase": "docs/ALLGEMEINE_WISSENSDATENBANK_PASCAL.md"
   },
   "dataLevels": {

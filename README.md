@@ -1,24 +1,24 @@
-# SkyOS Workspace
+# SkyOS
 
-Ein kleines Python-Projekt für einen lokalen Modellaufruf. Die Vorlage
-ai_studio_code.py hat dafür einen Prompt an Gemini gesendet. Dieses Projekt
-verwendet dasselbe Grundmuster mit einem lokalen Ollama-Server.
+SkyOS is a multi-platform workspace with a Compose Multiplatform app, local model utilities, and development tooling.
 
-## In der IDE
+## Project direction
 
-Öffne Dateien im Explorer. Änderungen werden in diesem Browser gespeichert.
-Mit „Importieren“ kannst du lokale Dateien oder einen Ordner aufnehmen.
-„ZIP exportieren“ lädt eine Kopie des aktiven Projekts herunter.
+The current architecture and priorities are documented in [the Master Reset Point](docs/MASTER_RESET_POINT_V2.md). It is the planning reference; its reported component statuses still need verification against the implementations.
 
-## Das Python-Beispiel starten
+## MCP development tools
 
-Starte Ollama und setze SKYOS_MODEL auf einen installierten Modellnamen.
-Optional setzt SKYOS_MODEL_URL die Basisadresse deines Servers.
+The VS Code MCP entry in `.vscode/mcp.json` launches the workspace-root `mcp-server.py` using Python. Available tools provide read-only workspace status, file listing and search, file reading, and Git diff/log access. Build and test actions accept only allowlisted targets and require an explicit `confirm: true` argument.
 
-```sh
-python src/main.py "Wie schreibe ich einen Unit-Test in Python?"
-python -m unittest discover -s tests
+For MCP configuration changes, reload the MCP server in VS Code after saving the file.
+
+## Local model example
+
+The optional Python example in `src/` uses an Ollama-compatible local API. In PowerShell, set the model for the current terminal and pass a prompt:
+
+```powershell
+$env:SKYOS_MODEL = "gemma3:1b"
+python .\src\main.py "Wobei kannst du mir helfen?"
 ```
 
-Das Python-Beispiel ist unabhängig von der Chat-Seitenleiste der IDE.
-Konfiguriere die Verbindung für den Browser über das Zahnrad im Chat.
+Set `SKYOS_MODEL_URL` only when the server does not use the default local address.

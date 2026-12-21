@@ -1,0 +1,50 @@
+schema_version: 1
+scope: skyos_technical_capability_domains
+source: user-provided SkyOS department/function table
+domains:
+  - id: executive_management_core_hub
+    name: Executive Management / Core Hub
+    function: Zentrale Steuerung und Plattform-Hub
+  - id: legal_compliance
+    name: Legal & Compliance Department
+    function: Rechtliche Vorprüfung und AGB-Sicherheit
+  - id: finance_tax
+    name: Finance & Tax Department
+    function: Rechnungsstellung und Steuer-Logistik
+  - id: security_cryptography
+    name: Security & Cryptography Department (Krypto-Keeper)
+    function: SHA-256-Hashing und Integrität
+  - id: forensics_quarantine
+    name: Forensics & Quarantine Department
+    function: Sandbox für Anomalien und Angriffe
+  - id: camera_vision
+    name: Camera & Vision Department
+    function: Bilderkennung, OCR und visueller Input
+  - id: document_knowledge
+    name: Document & Knowledge Department
+    function: Parser, RAG-Wissen und 5-Schritte-Plan
+  - id: ecommerce_marketplace
+    name: E-Commerce / Marketplace Department
+    function: eBay-Listings und Preiskalkulation
+  - id: social_media_outreach
+    name: Social Media & Outreach Department
+    function: Content-Erstellung und Hooks
+  - id: press_public_relations
+    name: Press & Public Relations Department
+    function: Trend-Scouting und PR
+  - id: research_laboratory
+    name: Research & Laboratory Department
+    function: Technische Recherche und Datenanalyse
+  - id: development_engineering
+    name: Development & Engineering Department
+    function: Skripte und Coding
+    access_policy: strict_free_user_block
+  - id: creative_design
+    name: Creative & Design Department
+    function: Visuelle Konzepte und Layouts
+  - id: customer_success_dashboard
+    name: Customer Success & Dashboard Department
+    function: Gradio / Streamlit UI
+  - id: growth_kaskaden
+    name: Growth & Kaskaden Department
+    function: Multiplikations-Logik (1 -> 2 -> 4)

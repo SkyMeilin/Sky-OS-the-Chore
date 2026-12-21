@@ -1,5 +1,11 @@
 # Architecture status
 
+## Department and capability registries
+
+The agency's 15 organizational departments, supplied best practices, and MCP/CIP integration notes are defined in [`departments.yaml`](departments.yaml). Paid Media/PPC and Media Buying are separate departments. Development's strict free-user block is recorded as an access-policy requirement; runtime enforcement is not implemented by this registry.
+
+SkyOS technical capability areas are listed separately in [`capability_domains.yaml`](capability_domains.yaml). They describe platform functions and do not increase the agency department count.
+
 ## First baseline
 
 - `composeApp` contains the shared Compose UI and platform entry points.

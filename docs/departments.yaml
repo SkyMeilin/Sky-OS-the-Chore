@@ -1,0 +1,110 @@
+schema_version: 1
+scope: agency_organizational_departments
+source: user-provided department and best-practices table
+departments:
+  - id: executive_leadership
+    number: 1
+    name: Executive Leadership
+    team_leader: Sky-EXE Leader
+    best_practices: [Vision & Strategy Alignment, Stakeholder Communication, Performance Oversight, Resource Allocation, Risk Management]
+    additional_logic: "MCP: Executive-Leadership Context Protocol + CIP Integration"
+    status: Document Created
+  - id: account_management
+    number: 2
+    name: Account Management
+    team_leader: Sky-ACC Leader
+    best_practices: [Client Onboarding Process, Regular Status Meetings, Scope Creep Prevention, Satisfaction Surveys, Upsell Opportunities]
+    additional_logic: "MCP: Account-Management Context Protocol + CIP Integration"
+    status: Document Created
+  - id: strategy_planning
+    number: 3
+    name: Strategy & Planning
+    team_leader: Sky-STR Leader
+    best_practices: [Market Research Protocols, Competitor Analysis, SWOT Frameworks, Roadmap Development, Scenario Planning]
+    additional_logic: "MCP: Strategy-&-Planning Context Protocol + CIP Integration"
+    status: Document Created
+  - id: creative_department
+    number: 4
+    name: Creative Department
+    team_leader: Sky-CRE Leader
+    best_practices: [Creative Brief Standards, Moodboard Process, Feedback Loops, Version Control, Brand Guideline Compliance]
+    additional_logic: "MCP: Creative-Department Context Protocol + CIP Integration"
+    status: Document Created
+  - id: content_marketing
+    number: 5
+    name: Content Marketing
+    team_leader: Sky-CON Leader
+    best_practices: [Content Calendar Template, Persona-Based Planning, Repurposing Strategy, Performance Thresholds, Topic Cluster Model]
+    additional_logic: "MCP: Content-Marketing Context Protocol + CIP Integration"
+    status: Document Created
+  - id: seo
+    number: 6
+    name: SEO
+    team_leader: Sky-SEO Leader
+    best_practices: [Technical Audit Checklist, Keyword Research Process, On-Page Optimization, Link Building Strategy, Core Web Vitals Monitoring]
+    additional_logic: "MCP: SEO Context Protocol + CIP Integration"
+    status: Document Created
+  - id: paid_media_ppc
+    number: 7
+    name: Paid Media/PPC
+    team_leader: Sky-PAI Leader
+    best_practices: [Campaign Structure Standards, Budget Pacing Rules, A/B Testing Protocols, Negative Keyword Management, ROAS Targets]
+    additional_logic: "MCP: Paid-Media/PPC Context Protocol + CIP Integration"
+    status: Document Created
+  - id: social_media_management
+    number: 8
+    name: Social Media Management
+    team_leader: Sky-SOC Leader
+    best_practices: [Posting Cadence, Engagement Response Times, Content Mix Ratios, Hashtag Strategy, UGC Guidelines]
+    additional_logic: "MCP: Social-Media-Management Context Protocol + CIP Integration"
+    status: Document Created
+  - id: email_marketing
+    number: 9
+    name: Email Marketing
+    team_leader: Sky-EMA Leader
+    best_practices: [List Segmentation Rules, Deliverability Best Practices, Automation Sequences, A/B Test Framework, Compliance Checks]
+    additional_logic: "MCP: Email-Marketing Context Protocol + CIP Integration"
+    status: Document Created
+  - id: analytics_bi
+    number: 10
+    name: Analytics/BI
+    team_leader: Sky-ANA Leader
+    best_practices: [Dashboard Standards, KPI Definitions, Data Quality Gates, Anomaly Detection, Predictive Modeling (CIP)]
+    additional_logic: "MCP: Analytics/BI Context Protocol + CIP Integration"
+    status: Document Created
+  - id: development
+    number: 11
+    name: Development
+    team_leader: Sky-DEV Leader
+    best_practices: [Code Review Process, Testing Protocols, Deployment Checklist, Security Audits, Documentation Standards]
+    additional_logic: "MCP: Development Context Protocol + CIP Integration"
+    status: Document Created
+    access_policy: strict_free_user_block
+  - id: operations_admin
+    number: 12
+    name: Operations/Admin
+    team_leader: Sky-OPE Leader
+    best_practices: [Invoice Process, Contract Templates, HR Onboarding, Vendor Management, Compliance Monitoring]
+    additional_logic: "MCP: Operations/Admin Context Protocol + CIP Integration"
+    status: Document Created
+  - id: media_buying
+    number: 13
+    name: Media Buying
+    team_leader: Sky-MED Leader
+    best_practices: [RFPs Process, Negotiation Guidelines, Performance Guarantees, Makegood Policies, Budget Tracking]
+    additional_logic: "MCP: Media-Buying Context Protocol + CIP Integration"
+    status: Document Created
+  - id: community_management
+    number: 14
+    name: Community Management
+    team_leader: Sky-COM Leader
+    best_practices: [Moderation Guidelines, Engagement Escalation, Member Journey Mapping, Event Planning, Feedback Loops]
+    additional_logic: "MCP: Community-Management Context Protocol + CIP Integration"
+    status: Document Created
+  - id: project_management
+    number: 15
+    name: Project Management
+    team_leader: Sky-PRO Leader
+    best_practices: [Scoping Template, Timeline Standards, Risk Register, Change Order Process, Post-Mortem Reviews]
+    additional_logic: "MCP: Project-Management Context Protocol + CIP Integration"
+    status: Document Created

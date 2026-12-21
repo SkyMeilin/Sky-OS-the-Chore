@@ -12,7 +12,7 @@
 - **Six-Verb-Orchestrator** (`skyos/orchestrator.py`): State Machine mit `SEARCH -> RESOLVE -> PREVIEW -> HUMAN-GATE -> EXECUTE -> VERIFY/RECOVER`, Human-Gate-Pflicht und Security-Gate.
 - **WORM-Ledger** (`skyos/worm_ledger.py`): append-only JSONL mit SHA-256-Hash-Kette, `verify_chain` erkennt Manipulation und geloeschte Eintraege.
 - **Dokument-Siegel** (`skyos/seal.py`, `scripts/seal_docs.py`): versiegelt die Wissensdatenbank und prueft `data/L4_organized/seal.json`.
-- **Progress-Tracker** (`progress_tracker.py`): SQLite-Datenbank mit 12 Aktionskarten (0-11) inklusive Historie.
+- **Progress-Tracker** (`packages/progress_tracker.py`): SQLite-Datenbank mit 12 Aktionskarten (0-11) inklusive Historie.
 - **Security-Agent** (`skyos/security_agent.py`): PII-Filterung, Secrets-Erkennung, Kommando-Guard.
 - **Rollen-Agenten** (`skyos/agents.py`): Planer-, Anwalts-, Validierungs- und Support-Agent.
 - **BOS/KRITIS-Container** (`skyos/bos_container.py`): Validierung nach DIN 14505 / DIN 30722-1 inkl. `complianceLog`.

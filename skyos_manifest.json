@@ -29,7 +29,7 @@
     "fourStageLab": "skyos/labor_prinzip.py",
     "agents": "skyos/agents.py",
     "securityAgent": "skyos/security_agent.py",
-    "progressTracker": "progress_tracker.py",
+    "progressTracker": "packages/progress_tracker.py",
     "agentBridge": "skyos_agent_bridge.py",
     "httpApp": "app.py",
     "mcpServer": "mcp_server.py",

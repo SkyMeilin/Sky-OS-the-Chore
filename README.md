@@ -10,6 +10,7 @@ Standardbibliothek.
 - `src/`: lokaler Modell-Client und CLI, inklusive Ollama/LM-Studio-Anbindung.
 - `composeApp/`, `gradle/`: Kotlin/Compose-App und Build-Konfiguration.
 - `tests/`, `scripts/`, `docs/`: Tests, Wartungsskripte und Projektdokumentation.
+- `docs/README.md` erklärt, welche gemeinsame und projektspezifische Dokumente wohin gehören.
 - `data/L4_organized/`: Laufzeitdatenbank, Ledger und Siegel.
 - `Agency-Level-Up/`, `Sicherheitsrichtlinien/`, `SkyOS-Chore/`, `rag-v1/`,
   `js-code-sandbox/`, `Wasserkocher-Benchmark/`: eigenständige Teilprojekte.

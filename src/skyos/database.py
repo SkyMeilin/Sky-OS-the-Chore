@@ -92,3 +92,38 @@ def list_leads(limit: int = 20) -> list[dict[str, Any]]:
         }
         for row in rows
     ]
+
+
+def subscribe_newsletter(email: str, consent: bool) -> None:
+    """Record an explicit newsletter opt-in without collecting extra fields."""
+    clean_email = email.strip().lower()
+    local, separator, domain = clean_email.partition("@")
+    if not consent:
+        raise ValueError("Newsletter consent is required")
+    if (
+        not separator or not local or "." not in domain or any(char.isspace() for char in clean_email)
+        or len(clean_email) > 320
+    ):
+        raise ValueError("Enter a valid email address")
+
+    import psycopg
+
+    dsn = os.environ.get("DATABASE_URL", "").strip()
+    if not dsn:
+        raise RuntimeError("DATABASE_URL is not set")
+    with psycopg.connect(dsn, connect_timeout=5) as connection:
+        connection.execute(
+            """CREATE TABLE IF NOT EXISTS newsletter_subscriptions (
+                id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                email TEXT NOT NULL UNIQUE,
+                consent_at TIMESTAMPTZ NOT NULL,
+                status TEXT NOT NULL DEFAULT 'subscribed' CHECK (status IN ('subscribed', 'unsubscribed'))
+            )"""
+        )
+        connection.execute(
+            """INSERT INTO newsletter_subscriptions (email, consent_at)
+               VALUES (%s, NOW())
+               ON CONFLICT (email) DO UPDATE
+               SET consent_at = EXCLUDED.consent_at, status = 'subscribed'""",
+            (clean_email,),
+        )

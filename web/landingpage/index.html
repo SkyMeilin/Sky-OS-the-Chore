@@ -1,0 +1,80 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="Ideen, Einblicke und Neuigkeiten zu SkyOS und codebasierter Agenturarbeit.">
+  <title>SkyOS Newsletter | Agency Level Up</title>
+  <style>
+    :root { color-scheme: dark; font-family: Arial, sans-serif; background: #101a2b; color: #f3f6fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 75% 15%, #243c59 0, #101a2b 55%); }
+    main { width: min(100%, 620px); padding: clamp(28px, 6vw, 56px); border: 1px solid #34445a; border-radius: 24px; background: #172438; box-shadow: 0 24px 80px #050a1280; }
+    .brand { color: #76e4d1; font-size: .85rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 16px 0; font-size: clamp(2.2rem, 8vw, 4rem); line-height: 1.02; letter-spacing: -.04em; }
+    .intro { color: #c3cedb; font-size: 1.1rem; line-height: 1.65; }
+    form { margin-top: 32px; }
+    label.email-label { display: block; margin-bottom: 8px; font-weight: 700; }
+    input[type="email"] { width: 100%; padding: 15px 16px; border: 1px solid #64748b; border-radius: 10px; background: #0e1828; color: #fff; font: inherit; }
+    input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #76e4d1; outline-offset: 3px; }
+    .consent { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; margin: 18px 0; color: #c3cedb; font-size: .92rem; line-height: 1.5; }
+    .consent input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: #42c8ae; }
+    a { color: #89eddb; }
+    button { width: 100%; padding: 15px 20px; border: 0; border-radius: 10px; background: #42c8ae; color: #102033; font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: #70e1cc; }
+    button:disabled { cursor: wait; opacity: .7; }
+    #formStatus { min-height: 1.5em; margin: 14px 0 0; color: #c3cedb; }
+    footer { margin-top: 32px; color: #91a1b5; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">Agency Level Up · SkyOS</div>
+    <h1>Weniger Tool-Chaos.<br>Mehr guter Code.</h1>
+    <p class="intro">Erhalte Einblicke in den Aufbau von SkyOS: lokale KI, MCP, Python und Automatisierung, die zu echten Arbeitsabläufen passt.</p>
+    <form id="newsletterForm">
+      <label class="email-label" for="email">Deine E-Mail-Adresse</label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="320" placeholder="du@beispiel.de">
+      <label class="consent" for="consent">
+        <input id="consent" name="consent" type="checkbox" required>
+        <span>Ich möchte den Newsletter von Agency Level Up erhalten. Meine E-Mail-Adresse wird dafür verwendet. Ich kann meine Einwilligung jederzeit per E-Mail an <a href="mailto:agencylevelup2025@gmail.com">agencylevelup2025@gmail.com</a> widerrufen. Weitere Informationen stehen in den <a href="https://skymeilin.wordpress.com/privacy-policy/">Datenschutzhinweisen</a>.</span>
+      </label>
+      <button id="submitButton" type="submit">Zum Newsletter anmelden</button>
+      <p id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+    <footer>SkyOS · One World – One Sky</footer>
+  </main>
+  <script>
+    const form = document.getElementById("newsletterForm");
+    const button = document.getElementById("submitButton");
+    const status = document.getElementById("formStatus");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      button.disabled = true;
+      status.textContent = "Anmeldung wird gespeichert …";
+      try {
+        const response = await fetch("/api/newsletter", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: document.getElementById("email").value,
+            consent: document.getElementById("consent").checked,
+          }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Anmeldung fehlgeschlagen.");
+        status.textContent = "Danke! Deine Newsletter-Anmeldung ist eingetragen.";
+        form.reset();
+      } catch (error) {
+        status.textContent = error instanceof TypeError
+          ? "Der Anmeldedienst ist gerade nicht erreichbar. Bitte versuche es später erneut."
+          : String(error.message || "Anmeldung fehlgeschlagen.");
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

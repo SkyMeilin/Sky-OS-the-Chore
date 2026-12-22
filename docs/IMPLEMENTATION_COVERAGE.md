@@ -12,6 +12,9 @@ This document tracks the Reset Point against files and checks observed in this w
 | Build and test actions | Allowlisted `run_build` and `run_tests` | Implemented behind `confirm: true`; not run through MCP |
 | Build/test output retrieval | `build_logs` | Implemented; no persisted run yet |
 | Safepoint read and append-only update | `read_safepoint`, `update_safepoint` | Implemented; update has confirmation gate |
+| PostgreSQL container | `postgres` service in `docker-compose.yml` | Running locally; Docker healthcheck is healthy |
+| Python PostgreSQL access | `src/skyos/database.py` via Psycopg 3 | Verified through MCP: `configured=true`, `connected=true` |
+| Hugging Face model metadata | `src/skyos/huggingface.py` and MCP tool | Dependency installed; external call remains behind policy confirmation |
 | VS Code MCP wiring | `.vscode/mcp.json` launches root `mcp-server.py` | Config parsed; server protocol exercised directly |
 | GitHub workflow | `.github/workflows/ci.yml` runs Python and structure checks | Updated locally; remote Actions run not verified |
 

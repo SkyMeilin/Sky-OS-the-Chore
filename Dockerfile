@@ -18,6 +18,7 @@ RUN ln -sf /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
 
 WORKDIR /skyos
 COPY . .
+RUN python3 -m pip install --no-cache-dir .
 
 # Default: run the same checks as the CI workflow.
 CMD ["bash", "-c", "python3 -m unittest discover -s tests && python3 -m unittest discover -s tools/python/tests && node tools/node/check-project.mjs"]

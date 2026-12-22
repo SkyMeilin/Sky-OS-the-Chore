@@ -54,6 +54,23 @@ class WorkspaceToolTests(unittest.TestCase):
         )
         self.assertIn("policy_gate_required", result["content"][0]["text"])
 
+    def test_lead_write_requires_policy_confirmation(self):
+        result = mcp.handle(
+            "tools/call",
+            {"name": "create_lead", "arguments": {
+                "name": "Sample Person", "email": "sample@example.invalid",
+                "confirm_policy": False,
+            }},
+        )
+        self.assertIn("policy_gate_required", result["content"][0]["text"])
+
+    def test_lead_read_requires_policy_confirmation(self):
+        result = mcp.handle(
+            "tools/call",
+            {"name": "list_leads", "arguments": {"confirm_policy": False}},
+        )
+        self.assertIn("policy_gate_required", result["content"][0]["text"])
+
 
 if __name__ == "__main__":
     unittest.main()

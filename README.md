@@ -32,3 +32,7 @@ docker compose up -d postgres
 ```
 
 The root MCP server exposes `postgres_status` for a local connectivity check. Hugging Face model metadata is available through `huggingface_model_metadata`; the call requires the MCP argument `confirm_external: true` before it contacts `huggingface.co`. Set `HF_TOKEN` in the local `.env` only when private model access is required.
+
+## Lead intake
+
+PostgreSQL stores lead name, email, company, status, and creation time. The MCP tools `create_lead` and `list_leads` require `confirm_policy: true` before writing or returning contact data. SQL values are parameterized; the database URL is never returned by status tools.

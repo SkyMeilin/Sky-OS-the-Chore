@@ -152,6 +152,34 @@ TOOLS: list[dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "create_lead",
+        "description": "Speichert lokale Kontaktdaten erst nach ausdruecklicher Freigabe.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string", "minLength": 1, "maxLength": 160},
+                "email": {"type": "string", "minLength": 3, "maxLength": 320},
+                "company": {"type": "string", "maxLength": 200},
+                "confirm_policy": {"type": "boolean"},
+            },
+            "required": ["name", "email", "confirm_policy"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "list_leads",
+        "description": "Liest lokale Lead-Kontaktdaten erst nach ausdruecklicher Freigabe.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "limit": {"type": "integer", "minimum": 1, "maximum": 100},
+                "confirm_policy": {"type": "boolean"},
+            },
+            "required": ["confirm_policy"],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 
@@ -387,6 +415,24 @@ def handle(method: str, params: dict[str, Any]) -> Any:
             except Exception as error:
                 result = {"status": "error", "error_type": type(error).__name__}
             return {"content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}]}
+        if name == "create_lead":
+            if arguments.get("confirm_policy") is not True:
+                preview = {key: arguments.get(key, "") for key in ("name", "email", "company")}
+                return {"content": [{"type": "text", "text": json.dumps({"status": "policy_gate_required", "destination": "local PostgreSQL", "preview": preview}, ensure_ascii=False)}]}
+            from src.skyos.database import create_lead
+
+            lead_id = create_lead(
+                str(arguments.get("name", "")), str(arguments.get("email", "")),
+                str(arguments.get("company", "")),
+            )
+            return {"content": [{"type": "text", "text": json.dumps({"status": "created", "id": lead_id})}]}
+        if name == "list_leads":
+            if arguments.get("confirm_policy") is not True:
+                return {"content": [{"type": "text", "text": json.dumps({"status": "policy_gate_required", "data_class": "lead contact information"})}]}
+            from src.skyos.database import list_leads
+
+            rows = list_leads(arguments.get("limit", 20))
+            return {"content": [{"type": "text", "text": json.dumps(rows, ensure_ascii=False)}]}
         raise ValueError(f"unbekanntes Tool: {name}")
     raise ValueError(f"unbekannte Methode: {method}")
 

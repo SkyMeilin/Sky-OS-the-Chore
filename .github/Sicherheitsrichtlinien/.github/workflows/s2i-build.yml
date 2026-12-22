@@ -77,7 +77,7 @@ jobs:
           set -e
           mkdir -p /tmp/s2i-cache
           OWNER_LOWER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
-          BUILDER_IMAGE="${{ vars.S2I_BUILDER_IMAGE || 'quay.io/sclorg/python-311-c9s:latest' }}"
+          BUILDER_IMAGE="quay.io/sclorg/python-311-c9s:latest"
           TARGET_IMAGE="ghcr.io/${OWNER_LOWER}/${{ env.IMAGE_NAME }}:${{ github.sha }}"
 
           s2i build . "$BUILDER_IMAGE" "$TARGET_IMAGE" \
@@ -96,9 +96,9 @@ jobs:
           docker push "ghcr.io/${OWNER_LOWER}/${{ env.IMAGE_NAME }}:latest"
 
       - name: Sync Hugging Face Space (optional)
-        if: github.event_name != 'pull_request' && vars.HF_SPACE_REPO != ''
+        if: github.event_name != 'pull_request'
         env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKEN: ${{ secrets['HF_TOKEN'] }}
           HF_SPACE_REPO: ${{ vars.HF_SPACE_REPO }}
         run: |
           if [ -n "$HF_TOKEN" ] && [ -n "$HF_SPACE_REPO" ]; then

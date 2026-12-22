@@ -1,4 +1,4 @@
-[![Code check](https://github.com/SkyMeilin/Sky-OS-the-Chore/actions/workflows/code-check.yml/badge.svg)](https://github.com/SkyMeilin/Sky-OS-the-Chore/actions/workflows/code-check.yml)
+[![Code check](https://github.com/SkyMeilin/Sky-OS-the-Chore/actions/workflows/code-check.yml/badge.svg)](https://github.com/SkyMeilin/Sky-OS-the-Chore/actions/workflows/code-check.yml)[![SkyOS Core CI Pipeline](https://github.com/SkyMeilin/Sky-OS-the-Chore/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyMeilin/Sky-OS-the-Chore/actions/workflows/ci.yml)
 # SkyOS Workspace
 
 Python-Projekt fuer lokale Modellaufrufe, die SkyOS-Kernbausteine und die

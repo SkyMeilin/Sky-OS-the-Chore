@@ -36,3 +36,7 @@ The root MCP server exposes `postgres_status` for a local connectivity check. Hu
 ## Lead intake
 
 PostgreSQL stores lead name, email, company, status, and creation time. The MCP tools `create_lead` and `list_leads` require `confirm_policy: true` before writing or returning contact data. SQL values are parameterized; the database URL is never returned by status tools.
+
+## Newsletter landing page
+
+Start the local page and API with `.\.venv\Scripts\python.exe -m src.skyos.newsletter_api`, then open `http://127.0.0.1:8080`. The server reads database settings from the ignored local `.env`. The form requires an explicit newsletter opt-in and stores only the email address and consent timestamp. It binds to localhost by default. Docker Compose also defines the `newsletter` service for container deployment.

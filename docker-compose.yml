@@ -8,7 +8,7 @@ services:
       SKYOS_NEWSLETTER_HOST: 0.0.0.0
       SKYOS_NEWSLETTER_PORT: 8080
     ports:
-      - "${NEWSLETTER_PORT:-8080}:8080"
+      - "127.0.0.1:${NEWSLETTER_PORT:-8080}:8080"
     depends_on:
       postgres:
         condition: service_healthy

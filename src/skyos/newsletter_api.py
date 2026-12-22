@@ -88,6 +88,12 @@ class NewsletterHandler(BaseHTTPRequestHandler):
 
 
 def main() -> None:
+    env_file = ROOT / ".env"
+    if env_file.is_file():
+        for line in env_file.read_text(encoding="utf-8-sig").splitlines():
+            key, separator, value = line.partition("=")
+            if separator and key.strip() and not key.lstrip().startswith("#"):
+                os.environ.setdefault(key.strip(), value.strip())
     host = os.environ.get("SKYOS_NEWSLETTER_HOST", "127.0.0.1")
     port = int(os.environ.get("SKYOS_NEWSLETTER_PORT", "8080"))
     server = ThreadingHTTPServer((host, port), NewsletterHandler)

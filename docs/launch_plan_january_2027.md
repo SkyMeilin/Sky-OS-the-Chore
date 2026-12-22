@@ -1,6 +1,18 @@
-﻿# 4-Wochen-Planer: Januar 2027 (04.01.–29.01.)
+# 4-Wochen-Planer: Januar 2027 (04.01.–29.01.)
 
 Der detaillierte Tagesablauf für den Launch-Sprint vom 04.01. bis 15.01. steht in [launch_sprint_2027-01-04.md](launch_sprint_2027-01-04.md).
+
+## Übernommene Dreiphasen-Strategie
+
+Die ältere Roadmap wird als strategischer Rahmen übernommen und auf den aktuellen Arbeitsplan abgebildet:
+
+| Strategische Phase | Zeitraum im aktuellen Plan | Ziel und Schwerpunkt |
+|---|---|---|
+| **1. Foundation & Alpha-Proof (intern)** | Vorbereitung, 23.-30.12.2026 | Interne Abläufe härten; Gradio/Hugging-Face-Alpha, dreischichtiger IP-Schutz und Prompt-Acceleration-Workflow als technische Arbeitspakete prüfen. |
+| **2. Launch & Live-Proof (extern)** | 04.-15.01.2027 | Sky - Die Lösung 1.0 als Angebot vorbereiten; Launch-Inhalte und ein generisches Influencer-Asset planen. Einen Molina-Hill/Fanvue-Case nur nach Identitäts-, Nutzungs- und Veröffentlichungsfreigabe verwenden. |
+| **3. Scale & Service-Dominanz** | 18.-29.01.2027 | Influencer-Management-Service, weitere Framework-Module und passende Kanalstrategie ausbauen. Leistungs- und Marktbehauptungen erst nach belegtem Live-Betrieb veröffentlichen. |
+
+**Einordnung:** Die Namen und Ziele stammen aus einer älteren Planung. Gradio-Deployment, dreischichtiger IP-Schutz und Prompt-Acceleration sind im aktuellen Workspace noch nicht als fertige Funktionen verifiziert.
 
 | Datum | KW | Phase | Hauptinhalt | Social | Technik | Vertrieb | Status |
 |---|---|---|---|---|---|---|---|

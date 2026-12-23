@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "suite": "traffic-light-eval",
+  "queries": [
+    {
+      "query_id": "tl-001",
+      "context": "upload-artifact@v7 migration in CI",
+      "candidates": [
+        { "id": "cand-a", "score_hint": 0.94, "signals": ["matching_major_v7", "download_compatible"] },
+        { "id": "cand-b", "score_hint": 0.61, "signals": ["missing_overwrite_flag"] },
+        { "id": "cand-c", "score_hint": 0.18, "signals": ["deprecated_v3_ref", "broken_path"] }
+      ]
+    },
+    {
+      "query_id": "tl-002",
+      "context": "mcp primary bus with rest fallback",
+      "candidates": [
+        { "id": "cand-x", "score_hint": 0.89, "signals": ["schema_valid", "healthcheck_ok"] },
+        { "id": "cand-y", "score_hint": 0.45, "signals": ["timeout_fallback_only"] }
+      ]
+    }
+  ]
+}

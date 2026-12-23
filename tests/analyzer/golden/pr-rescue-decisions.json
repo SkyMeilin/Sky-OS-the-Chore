@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "decisions": [
+    { "id": "pr-101", "action": "ping_maintainer", "queue": "stale-triage", "priority": "low" },
+    { "id": "pr-102", "action": "request_thread_resolution", "queue": "review-hold", "priority": "high" },
+    { "id": "pr-103", "action": "reopen_pr", "queue": "ready-to-merge", "priority": "medium" },
+    { "id": "pr-104", "action": "extract_salvage_patch", "queue": "manual-rescue", "priority": "medium" }
+  ]
+}

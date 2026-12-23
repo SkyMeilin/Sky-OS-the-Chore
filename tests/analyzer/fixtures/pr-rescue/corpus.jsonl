@@ -1,0 +1,4 @@
+{"id":"pr-101","scenario":"stale_pr","days_inactive":24,"unresolved_threads":0,"closed_by_bot":false,"ci_status":"success"}
+{"id":"pr-102","scenario":"review_thread","days_inactive":4,"unresolved_threads":3,"closed_by_bot":false,"ci_status":"pending"}
+{"id":"pr-103","scenario":"reopen_flow","days_inactive":9,"unresolved_threads":0,"closed_by_bot":true,"ci_status":"success","fix_pushed":true}
+{"id":"pr-104","scenario":"salvage","days_inactive":42,"unresolved_threads":5,"closed_by_bot":true,"ci_status":"failure","has_salvageable_diff":true}

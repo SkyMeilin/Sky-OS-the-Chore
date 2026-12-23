@@ -1,0 +1,58 @@
+-- Install Wrappers extension
+
+create
+extension if not exists wrappers with schema extensions;
+
+create
+foreign data wrapper wasm_wrapper
+  handler wasm_fdw_handler
+  validator wasm_fdw_validator;
+
+-- Create gravatar_server
+
+-- Recommended: Add Gravatar FDW server (with API key from Vault)
+select vault.create_secret('your-gravatar-api-key-value-goes-here', 'gravatar-api-key');
+create server gravatar_server
+  foreign data wrapper wasm_wrapper
+  options (
+    fdw_package_url 'https://github.com/Automattic/gravatar-wasm-fdw/releases/download/v0.2.0/gravatar_fdw.wasm',
+    fdw_package_name 'automattic:gravatar-fdw',
+    fdw_package_version '0.2.0',
+    fdw_package_checksum '5273ae07e66bc2f1bb5a23d7b9e0342463971691e587bbd6f9466814a8bac11c',
+    api_key_id 'your-vault-secret-uuid-here'
+  );
+
+-- Alternative 1: Direct API key (not recommended for production)
+-- create server gravatar_server
+--   foreign data wrapper wasm_wrapper
+--   options (
+--     fdw_package_url 'https://github.com/Automattic/gravatar-wasm-fdw/releases/download/v0.2.0/gravatar_fdw.wasm',
+--     fdw_package_name 'automattic:gravatar-fdw',
+--     fdw_package_version '0.2.0',
+--     fdw_package_checksum '5273ae07e66bc2f1bb5a23d7b9e0342463971691e587bbd6f9466814a8bac11c',
+--     api_key 'your-direct-api-key-here'
+--   );
+
+-- Alternative 2: No API key (only for development, rate limited)
+-- create server gravatar_server
+--   foreign data wrapper wasm_wrapper
+--   options (
+--     fdw_package_url 'https://github.com/Automattic/gravatar-wasm-fdw/releases/download/v0.2.0/gravatar_fdw.wasm',
+--     fdw_package_name 'automattic:gravatar-fdw',
+--     fdw_package_version '0.2.0',
+--     fdw_package_checksum '5273ae07e66bc2f1bb5a23d7b9e0342463971691e587bbd6f9466814a8bac11c'
+--   );
+
+-- Create required schemas
+
+-- Optional: Delete existing schema
+-- drop schema gravatar cascade;
+
+-- Create schema and tables
+create schema if not exists gravatar;
+
+-- Create tables by importing foreign schemas
+import foreign schema gravatar
+  from server gravatar_server
+  into gravatar;
+

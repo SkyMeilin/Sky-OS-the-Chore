@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "expected_results": [
+    {
+      "query_id": "tl-001",
+      "expected_ranking": ["cand-a", "cand-b", "cand-c"],
+      "expected_states": {
+        "cand-a": "green",
+        "cand-b": "yellow",
+        "cand-c": "red"
+      }
+    },
+    {
+      "query_id": "tl-002",
+      "expected_ranking": ["cand-x", "cand-y"],
+      "expected_states": {
+        "cand-x": "green",
+        "cand-y": "yellow"
+      }
+    }
+  ]
+}
